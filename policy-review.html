@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>保研室 · 家庭保单条款研读</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F7F5EF;--paper-2:#F1EDE3;--paper-3:#EBE6D9;--surface:#FFFEFB;
+  --ink:#14342B;--ink-2:#1E4A3C;--ink-3:#2F6B57;--text:#222B27;--text-2:#4D5A53;--muted:#7A857E;
+  --line:#DDD6C7;--line-strong:#C9C0AC;--gold:#B08D57;--gold-soft:#E8DCC5;
+  --red:#A63A2B;--red-bg:#F7E7E2;--amber:#A96A1F;--amber-bg:#F8EEDC;
+  --green:#2C6E4F;--green-bg:#E6F0E9;
+  --radius:10px;--shadow-sm:0 1px 2px rgba(20,52,43,.06);--shadow-md:0 18px 44px -18px rgba(20,52,43,.28);
+  --shadow-lg:0 32px 80px -28px rgba(20,52,43,.36);
+  --serif:'Noto Serif SC','Songti SC','STSong',Georgia,serif;
+  --sans:'Noto Sans SC','PingFang SC','Microsoft YaHei',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);background:radial-gradient(1200px 600px at 12% -10%,rgba(176,141,87,.09),transparent 60%),radial-gradient(900px 500px at 100% 0%,rgba(47,107,87,.07),transparent 55%),var(--paper);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;min-height:100vh}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+::selection{background:var(--gold-soft);color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink-3);outline-offset:2px}
+/* 顶栏 */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(247,245,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1400px;margin:0 auto;padding:0 34px;height:76px;display:flex;align-items:center;gap:30px}
+.brand{display:flex;align-items:baseline;gap:12px;flex-shrink:0}
+.brand-mark{font-family:var(--serif);font-size:23px;font-weight:900;color:var(--ink);letter-spacing:.14em}
+.brand-sub{font-size:11.5px;color:var(--muted);letter-spacing:.18em;border-left:1px solid var(--line-strong);padding-left:12px}
+.steps{display:flex;align-items:center;gap:4px}
+.step{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:6px;color:var(--text-2);font-size:14px;letter-spacing:.04em;transition:all .2s var(--ease);white-space:nowrap}
+.step+.step::before{content:"";width:14px;height:1px;background:var(--line-strong);margin-right:7px}
+.step .step-no{font-family:var(--serif);font-size:12px;color:var(--muted);width:20px;height:20px;border:1px solid var(--line-strong);border-radius:50%;display:grid;place-items:center;transition:all .2s}
+.step:hover{color:var(--ink)}
+.step.active{color:var(--ink);background:var(--paper-2)}
+.step.active .step-no{background:var(--ink);border-color:var(--ink);color:#fff}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;color:var(--text-2);background:var(--surface);transition:all .2s}
+.icon-btn:hover{border-color:var(--line-strong);color:var(--ink);transform:translateY(-1px)}
+.icon-btn svg{width:17px;height:17px}
+/* 通用 */
+.container{max-width:1400px;margin:0 auto;padding:34px}
+.view{display:none;animation:viewIn .38s var(--ease)}
+.view.active{display:block}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:13.5px;font-weight:500;letter-spacing:.03em;transition:all .2s var(--ease);white-space:nowrap}
+.btn:hover{border-color:var(--ink-3);transform:translateY(-1px);box-shadow:var(--shadow-sm)}
+.btn svg{width:16px;height:16px}
+.btn-primary{background:var(--ink);border-color:var(--ink);color:#F8F5EC}
+.btn-primary:hover{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--text-2)}
+.btn-ghost:hover{background:var(--paper-2);box-shadow:none}
+.btn-danger-ghost{border-color:transparent;background:transparent;color:var(--red)}
+.btn-sm{height:32px;padding:0 12px;font-size:12.5px;border-radius:6px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.link-btn{color:var(--ink-3);font-size:12.5px;border-bottom:1px solid transparent;transition:border-color .2s}
+.link-btn:hover{border-color:var(--ink-3)}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:500;letter-spacing:.04em;padding:2px 8px;border-radius:4px;line-height:18px;white-space:nowrap}
+.tag::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.tag.red{color:var(--red);background:var(--red-bg)}
+.tag.amber{color:var(--amber);background:var(--amber-bg)}
+.tag.green{color:var(--green);background:var(--green-bg)}
+.tag.neutral{color:var(--muted);background:var(--paper-2)}
+.tag.neutral::before{background:var(--line-strong)}
+/* Hero */
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:6px 2px 26px}
+.hero-kicker{font-size:12px;letter-spacing:.2em;color:var(--muted);margin-bottom:10px}
+.hero-title{font-family:var(--serif);font-weight:900;font-size:clamp(28px,3vw,42px);line-height:1.2;letter-spacing:.02em;color:var(--ink);cursor:pointer}
+.hero-meta{font-size:13px;color:var(--muted);margin-top:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--line-strong)}
+.hero-actions{display:flex;gap:10px;flex-shrink:0}
+/* 数字带 */
+.stats-band{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);display:grid;grid-template-columns:repeat(4,1fr);padding:26px 8px;margin-bottom:26px;box-shadow:var(--shadow-sm)}
+.stat{padding:0 26px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:none}
+.stat-label{font-size:12px;color:var(--muted);letter-spacing:.1em;margin-bottom:8px}
+.stat-value{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:clamp(26px,2.4vw,36px);line-height:1.05;display:flex;align-items:baseline;gap:5px}
+.stat-value .unit{font-size:14px;font-weight:400;color:var(--text-2);font-family:var(--sans)}
+.stat-note{font-size:12px;color:var(--muted);margin-top:8px}
+.stat-note.up{color:var(--green)}.stat-note.warn{color:var(--amber)}.stat-note.danger{color:var(--red)}
+/* 工作区 */
+.workbench{display:grid;grid-template-columns:236px minmax(0,1fr) 356px;gap:26px;align-items:start}
+.workbench>*{min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);min-width:0}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.panel-title{font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--ink)}
+.panel-body{padding:16px 18px}
+.section-desc{font-size:12.5px;color:var(--muted)}
+/* 成员 */
+.member-list{display:flex;flex-direction:column;gap:2px}
+.member{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:8px;transition:background .18s;cursor:pointer}
+.member:hover{background:var(--paper)}
+.avatar{width:42px;height:42px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--ink);background:var(--gold-soft);border:1px solid rgba(176,141,87,.35)}
+.avatar.alt{background:#DCE8E1;border-color:#B9D2C5;color:var(--ink-2)}
+.avatar.alt2{background:#E7E2D2;border-color:#D3C9AD;color:#5C5133}
+.member-info{min-width:0}
+.member-name{font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.member-sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+.role-chip{font-size:10px;font-weight:500;color:var(--gold);background:rgba(176,141,87,.13);padding:0 5px;border-radius:3px;line-height:16px}
+.member-add{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;height:38px;border:1px dashed var(--line-strong);border-radius:8px;color:var(--muted);font-size:12.5px;transition:all .2s;margin-top:10px}
+.member-add:hover{color:var(--ink);border-color:var(--ink-3);background:var(--paper)}
+/* 表格 */
+.table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+table.policy-table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.policy-table thead th{text-align:left;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:.1em;padding:10px 12px;border-bottom:1px solid var(--line-strong);background:var(--paper);white-space:nowrap}
+.policy-table tbody td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.policy-table tbody tr{transition:background .18s}
+.policy-table tbody tr:hover{background:var(--paper)}
+.policy-table tbody tr:last-child td{border-bottom:none}
+.cell-product{font-weight:600;display:block;line-height:1.4}
+.cell-sub{font-size:11.5px;color:var(--muted);margin-top:2px;display:block}
+.cell-num{font-family:var(--serif);font-weight:600;color:var(--ink);white-space:nowrap}
+.cell-num .u{font-size:11px;color:var(--muted);font-weight:400;font-family:var(--sans);margin-left:1px}
+.row-actions{display:flex;gap:2px;justify-content:flex-end;opacity:.45;transition:opacity .2s}
+tr:hover .row-actions{opacity:1}
+.row-actions .act{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;color:var(--text-2);transition:all .18s}
+.row-actions .act:hover{background:var(--paper-3);color:var(--ink)}
+.row-actions .act.del:hover{background:var(--red-bg);color:var(--red)}
+.row-actions svg{width:15px;height:15px}
+.cat-dot{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:6px;vertical-align:1px;background:#6B7A72}
+.cat-寿险{background:#3E6B58}.cat-重疾{background:#A65A45}.cat-医疗{background:#4C7186}
+.cat-意外{background:#B08D57}.cat-教育{background:#7A6B9A}.cat-养老{background:#8A8F62}
+.empty{padding:50px 20px;text-align:center}
+.empty-mark{font-family:var(--serif);font-size:30px;color:var(--line-strong);font-weight:900;letter-spacing:.1em}
+.empty-title{font-family:var(--serif);font-size:17px;color:var(--ink);margin:14px 0 6px}
+.empty-desc{font-size:13px;color:var(--muted);max-width:430px;margin:0 auto 20px;line-height:1.8}
+.empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* 雷达 */
+.radar-svg{width:100%;height:auto;display:block;overflow:visible}
+.radar-legend{display:flex;gap:18px;justify-content:center;margin-top:4px;font-size:11.5px;color:var(--muted)}
+.radar-legend i{width:14px;height:3px;border-radius:2px;display:inline-block;margin-right:6px;vertical-align:2px}
+.radar-legend .now{background:var(--ink-3)}.radar-legend .bench{background:var(--gold);opacity:.7}
+.score-strip{display:flex;align-items:center;gap:16px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.score-ring{position:relative;width:64px;height:64px;flex-shrink:0}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .num{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink)}
+.score-copy{font-size:12.5px;color:var(--text-2);line-height:1.65}
+.score-copy b{color:var(--ink)}
+/* 核对 */
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.check-card{padding:18px 18px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.check-card h4{font-size:14px;font-weight:600;margin-bottom:2px}
+.cc-sub{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+.check-row{display:flex;align-items:flex-start;gap:10px;padding:7px 0;font-size:12.5px;color:var(--text-2);border-top:1px dashed var(--line)}
+.check-row input{margin-top:3px;accent-color:var(--ink-3);width:15px;height:15px;flex-shrink:0}
+.check-row.done span{color:var(--muted);text-decoration:line-through}
+.check-note{font-size:11.5px;color:var(--amber);margin-top:8px}
+/* 研读 */
+.clause-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.policy-picker{max-height:640px;overflow:auto}
+.picker-item{width:100%;text-align:left;padding:12px 14px;border-radius:8px;display:block;transition:background .18s;border-left:2px solid transparent}
+.picker-item:hover{background:var(--paper)}
+.picker-item.active{background:var(--paper-2);border-left-color:var(--ink)}
+.pi-name{font-size:13px;font-weight:600;line-height:1.4}
+.pi-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.clause-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.clause-title{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--ink)}
+.clause-meta{font-size:12.5px;color:var(--muted);margin-top:4px;display:flex;gap:14px;flex-wrap:wrap}
+.clause-summary{border-left:3px solid var(--gold);background:var(--paper-2);padding:14px 18px;border-radius:0 8px 8px 0;font-size:13px;color:var(--text-2);line-height:1.8;margin:18px 0 22px}
+.clause-summary b{color:var(--ink)}
+.clause-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.clause-card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:16px 16px 12px}
+.clause-card.state-red{border-left:3px solid var(--red)}
+.clause-card.state-amber{border-left:3px solid var(--amber)}
+.clause-card.state-green{border-left:3px solid var(--green)}
+.clause-card.state-empty{border-left:3px solid var(--line-strong)}
+.cc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:8px}
+.cc-head>div{min-width:0}
+.cc-head .tag{flex-shrink:0;margin-top:1px}
+.cc-name{font-size:13px;font-weight:600;letter-spacing:.03em}
+.cc-body{font-size:12.5px;color:var(--text-2);line-height:1.75;min-height:44px}
+.excerpt{display:block;font-family:var(--serif);color:var(--ink-2);background:var(--paper);border-radius:6px;padding:7px 10px;margin-bottom:8px;font-size:12.5px;line-height:1.7;max-height:92px;overflow:auto}
+.cc-plain{font-size:12.5px;color:var(--text);background:rgba(176,141,87,.08);border-radius:6px;padding:7px 10px;line-height:1.7}
+.cc-plain::before{content:"白话：";color:var(--gold);font-weight:600}
+.cc-actions{display:flex;justify-content:flex-end;gap:4px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.cc-edit{display:none;margin-top:8px}
+.clause-card.editing .cc-edit{display:block}
+.clause-card.editing .cc-body,.clause-card.editing .cc-actions{display:none}
+.cc-edit textarea{width:100%;min-height:82px;resize:vertical}
+.cc-edit-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+.ai-box{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:14px 18px;border:1px dashed var(--line-strong);border-radius:var(--radius);background:linear-gradient(120deg,rgba(176,141,87,.06),transparent)}
+.ai-box .ab-copy{font-size:12.5px;color:var(--text-2);line-height:1.7}
+.ai-output{margin-top:14px;padding:16px 18px;background:var(--paper-2);border-radius:8px;font-size:13px;line-height:1.8;white-space:pre-wrap;display:none}
+.ai-output.show{display:block}
+/* 报表 */
+.report-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.rt-left{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rt-left b{color:var(--ink)}
+.rt-actions{display:flex;gap:8px;flex-wrap:wrap}
+.report-stage{display:flex;justify-content:center;padding-bottom:40px}
+.report-sheet{width:920px;max-width:100%;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-md);padding:64px 68px 56px}
+.rs-head{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line-strong);padding-bottom:12px;margin-bottom:42px}
+.rs-brand{font-family:var(--serif);font-size:17px;font-weight:900;letter-spacing:.14em;color:var(--ink)}
+.rs-brand small{font-family:var(--sans);font-size:10.5px;color:var(--muted);letter-spacing:.16em;margin-left:10px;font-weight:400}
+.rs-date{font-size:11.5px;color:var(--muted);letter-spacing:.1em}
+.rs-cover{text-align:center;margin-bottom:46px}
+.rc-eyebrow{font-size:11.5px;letter-spacing:.3em;color:var(--gold);margin-bottom:16px}
+.rs-cover h1{font-family:var(--serif);font-size:44px;font-weight:900;letter-spacing:.08em;color:var(--ink);line-height:1.25}
+.rc-sub{font-family:var(--serif);font-size:16px;color:var(--text-2);margin-top:14px;letter-spacing:.06em}
+.rc-rule{width:78px;height:2px;background:var(--gold);margin:24px auto 0}
+.rs-section{margin-bottom:44px}
+.rs-section h2{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--ink);letter-spacing:.06em;margin-bottom:18px;display:flex;align-items:baseline;gap:12px}
+.rs-section h2 .no{font-size:12px;color:var(--gold);letter-spacing:.16em;font-weight:500}
+.rs-section h2::after{content:"";flex:1;height:1px;background:var(--line);align-self:center;margin-left:6px}
+.rs-hero{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center}
+.rs-findings{display:flex;flex-direction:column;gap:14px}
+.finding{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.7;color:var(--text-2)}
+.f-dot{width:9px;height:9px;border-radius:50%;margin-top:7px;flex-shrink:0}
+.finding.red .f-dot{background:var(--red)}.finding.amber .f-dot{background:var(--amber)}.finding.green .f-dot{background:var(--green)}
+.finding b{color:var(--ink)}
+.rs-table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.rs-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.rs-table th{background:var(--ink);color:#F4F1E8;font-weight:500;font-size:11.5px;letter-spacing:.08em;text-align:left;padding:10px 12px}
+.rs-table th:first-child{border-radius:4px 0 0 0}.rs-table th:last-child{border-radius:0 4px 0 0}
+.rs-table td{padding:10px 12px;border-bottom:1px solid var(--line);color:var(--text-2)}
+.rs-table tr:nth-child(even) td{background:var(--paper)}
+.rs-table .num{font-family:var(--serif);color:var(--ink);white-space:nowrap}
+.rs-footer{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:10px}
+.rs-clause-list{display:grid;grid-template-columns:1fr 1fr;gap:10px 28px}
+.rs-clause{display:flex;gap:10px;font-size:12.5px;line-height:1.65;color:var(--text-2);padding:7px 0;border-bottom:1px dotted var(--line)}
+.rs-dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex-shrink:0}
+.rs-clause b{color:var(--ink)}
+.rs-actions{list-style:none;display:flex;flex-direction:column;gap:12px}
+.rs-actions li{display:flex;gap:14px;align-items:flex-start;font-size:13px;color:var(--text-2);line-height:1.7}
+.pri{flex-shrink:0;font-size:10.5px;font-weight:600;letter-spacing:.06em;padding:1px 8px;border-radius:3px;margin-top:2px}
+.pri.p1{color:var(--red);background:var(--red-bg)}.pri.p2{color:var(--amber);background:var(--amber-bg)}.pri.p3{color:var(--muted);background:var(--paper-2)}
+.rs-disclaimer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.8;display:flex;justify-content:space-between;gap:20px}
+/* 抽屉 */
+.overlay{position:fixed;inset:0;background:rgba(20,52,43,.34);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s;z-index:60}
+.overlay.show{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:760px;max-width:100%;background:var(--paper);z-index:70;transform:translateX(102%);transition:transform .36s var(--ease);display:flex;flex-direction:column;box-shadow:var(--shadow-lg)}
+.drawer.show{transform:none}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:22px 28px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+.drawer-title{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--ink)}
+.drawer-sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+.drawer-close{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;color:var(--muted);transition:all .18s}
+.drawer-close:hover{background:var(--paper-2);color:var(--ink)}
+.drawer-body{flex:1;overflow:auto;padding:22px 28px 40px}
+.drawer-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 28px;border-top:1px solid var(--line);background:var(--surface)}
+.mode-tabs{display:flex;gap:4px;padding:4px;background:var(--paper-2);border-radius:9px;margin-bottom:22px}
+.mode-tab{flex:1;height:38px;border-radius:7px;font-size:13px;color:var(--text-2);display:flex;align-items:center;justify-content:center;gap:7px;transition:all .2s}
+.mode-tab.active{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm);font-weight:500}
+.mode-pane{display:none}
+.mode-pane.active{display:block;animation:viewIn .28s var(--ease)}
+.dropzone{border:1.5px dashed var(--line-strong);border-radius:var(--radius);padding:38px 24px;text-align:center;transition:all .2s;background:var(--surface)}
+.dropzone.drag{border-color:var(--ink-3);background:var(--green-bg)}
+.dz-icon{font-family:var(--serif);font-size:30px;color:var(--line-strong);margin-bottom:8px}
+.dz-title{font-size:14px;font-weight:500}
+.dz-desc{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.7}
+.dz-file{font-size:12px;color:var(--green);margin-top:10px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.profile-grid{grid-template-columns:repeat(4,1fr)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.field label .req{color:var(--red)}
+input,select,textarea{width:100%;background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:9px 11px;font-size:13px;color:var(--text);transition:border-color .18s,box-shadow .18s}
+input:hover,select:hover,textarea:hover{border-color:var(--line-strong)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink-3);box-shadow:0 0 0 3px rgba(47,107,87,.1)}
+textarea{resize:vertical;line-height:1.7;min-height:96px}
+.field-hint{font-size:11px;color:var(--muted);line-height:1.6}
+.form-divider{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:8px}
+.form-divider span{font-size:11.5px;letter-spacing:.12em;color:var(--gold);white-space:nowrap}
+.form-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.mode-tip{font-size:11.5px;color:var(--muted);line-height:1.75;margin-top:14px;padding:10px 12px;background:var(--surface);border-radius:7px;border:1px solid var(--line)}
+/* 弹窗 */
+.modal{position:fixed;inset:0;z-index:80;display:none;place-items:center;padding:20px;background:rgba(20,52,43,.36);backdrop-filter:blur(3px)}
+.modal.show{display:grid}
+.modal-card{width:520px;max-width:100%;background:var(--surface);border-radius:12px;box-shadow:var(--shadow-lg);overflow:hidden;animation:viewIn .25s var(--ease)}
+.modal-head{padding:20px 24px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.modal-head h3{font-family:var(--serif);font-size:18px;color:var(--ink)}
+.modal-body{padding:20px 24px;max-height:60vh;overflow:auto}
+.modal-foot{padding:14px 24px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px}
+.ai-warn{font-size:11.5px;color:var(--amber);background:var(--amber-bg);padding:9px 12px;border-radius:7px;line-height:1.7;margin-bottom:14px}
+/* toast */
+.toast-wrap{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:100;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:var(--ink);color:#F6F2E7;font-size:13px;padding:10px 18px;border-radius:8px;box-shadow:var(--shadow-md);opacity:0;transform:translateY(10px);transition:all .3s;max-width:80vw}
+.toast.show{opacity:1;transform:none}
+.toast.err{background:var(--red)}.toast.ok{background:var(--green)}
+/* 响应式 */
+@media (max-width:1240px){
+  .workbench{grid-template-columns:220px minmax(0,1fr)}
+  .radar-cell{grid-column:1/-1}
+  .topbar-inner{padding:0 22px;gap:18px}
+  .brand-sub{display:none}
+  .container{padding:26px 22px}
+}
+@media (max-width:980px){
+  .topbar-inner{height:auto;padding:14px 18px;flex-wrap:wrap;gap:12px}
+  .steps{order:3;width:100%;overflow-x:auto;margin-left:0;padding-bottom:2px}
+  .step{flex-shrink:0;padding:7px 8px;font-size:13px}
+  .top-actions{margin-left:auto}
+  .hero{flex-direction:column;align-items:flex-start;gap:16px}
+  .hero-actions{width:100%}
+  .hero-actions .btn{flex:1}
+  .stats-band{grid-template-columns:1fr 1fr;padding:18px 4px}
+  .stat{padding:12px 20px}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  .workbench{grid-template-columns:1fr}
+  .profile-grid{grid-template-columns:1fr 1fr}
+  .rail-cell{order:-1}
+  .member-list{flex-direction:row;overflow-x:auto;gap:6px;padding-bottom:4px}
+  .member{flex-shrink:0;min-width:132px}
+  .member-add{width:auto;min-width:110px;margin-top:0;flex-shrink:0}
+  .clause-layout{grid-template-columns:1fr}
+  .policy-picker{display:flex;overflow-x:auto;max-height:none;gap:6px}
+  .policy-picker .panel-head{display:none}
+  .picker-item{flex-shrink:0;min-width:210px;border-left:none;border-bottom:2px solid transparent}
+  .picker-item.active{border-left:none;border-bottom-color:var(--ink)}
+  .report-sheet{padding:34px 24px}
+  .rs-cover h1{font-size:30px}
+  .rs-hero{grid-template-columns:1fr}
+  .rs-clause-list{grid-template-columns:1fr}
+  .drawer{width:100%}
+}
+@media (max-width:600px){
+  .container{padding:20px 14px}
+  .stats-band{grid-template-columns:1fr}
+  .stat{border-right:none;border-bottom:1px solid var(--line)}
+  .stat:last-child{border-bottom:none}
+  .form-grid,.profile-grid{grid-template-columns:1fr}
+  .rs-table{min-width:560px}
+  .drawer-head,.drawer-body,.drawer-foot{padding-left:18px;padding-right:18px}
+  .report-sheet{padding:26px 18px}
+  .rs-cover h1{font-size:25px}
+  .rt-actions{width:100%}
+  .rt-actions .btn{flex:1}
+  .clause-grid{grid-template-columns:1fr}
+}
+/* 条款速查 */
+.lookup-bar{display:flex;gap:12px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+.lookup-input{flex:1;min-width:240px;display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:4px 4px 4px 12px;transition:border-color .18s,box-shadow .18s}
+.lookup-input:focus-within{border-color:var(--ink-3);box-shadow:0 0 0 3px rgba(47,107,87,.1)}
+.lookup-input>svg{width:17px;height:17px;color:var(--muted);flex-shrink:0}
+.lookup-input input{border:none;background:none;padding:8px 0;box-shadow:none;flex:1;min-width:0}
+.lookup-input input:focus{box-shadow:none}
+.lookup-input .btn{flex-shrink:0}
+.lookup-results{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.lookup-results:empty{display:none}
+.hit{width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:12px 14px;transition:border-color .18s,transform .18s}
+.hit:hover{border-color:var(--ink-3);transform:translateY(-1px)}
+.hit-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:5px}
+.hit-prod{font-size:13px;font-weight:600;color:var(--ink)}
+.hit-field{font-size:11px;color:var(--gold);background:rgba(176,141,87,.12);padding:1px 7px;border-radius:4px;white-space:nowrap}
+.hit-snip{font-size:12.5px;color:var(--text-2);line-height:1.7;word-break:break-word}
+mark{background:#F6E3A8;color:#5A4416;border-radius:2px;padding:0 1px}
+.hit-empty{font-size:12.5px;color:var(--muted);padding:10px 2px;margin:0}
+.cc-flash{animation:ccFlash 1.5s var(--ease)}
+@keyframes ccFlash{0%{box-shadow:0 0 0 0 rgba(47,107,87,0)}25%{box-shadow:0 0 0 4px rgba(47,107,87,.25)}100%{box-shadow:0 0 0 0 rgba(47,107,87,0)}}
+/* 全文阅读 */
+.ft-toc{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.ft-toc:empty{display:none}
+.ft-chip{font-size:11.5px;color:var(--text-2);border:1px solid var(--line);background:var(--surface);padding:3px 9px;border-radius:999px;transition:all .18s;text-align:left}
+.ft-chip:hover{border-color:var(--ink-3);color:var(--ink)}
+.ft-body{font-size:13px;line-height:2;color:var(--text-2);white-space:pre-wrap;word-break:break-word;max-height:56vh;max-height:56dvh;overflow:auto;padding:14px 16px;background:var(--paper-2);border-radius:8px;-webkit-overflow-scrolling:touch}
+.ft-body mark{scroll-margin-top:70px}
+/* 触控设备：操作按钮常驻可见 */
+@media (hover:none){
+  .row-actions{opacity:1}
+}
+/* 多端适配 */
+@media (max-width:640px){
+  .lookup-bar{flex-direction:column;align-items:stretch}
+  .lookup-input{min-width:0}
+  .lookup-input .btn{min-height:36px}
+  /* 保单表格转卡片 */
+  table.policy-table{min-width:0}
+  .policy-table thead{display:none}
+  .policy-table,.policy-table tbody,.policy-table tr,.policy-table td{display:block;width:100%}
+  .policy-table tbody tr{border:1px solid var(--line);border-radius:10px;padding:6px 2px;margin-bottom:10px;background:var(--surface);box-shadow:var(--shadow-sm)}
+  .policy-table tbody tr:hover{background:var(--surface)}
+  .policy-table tbody td{padding:8px 14px;border:none;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:right}
+  .policy-table tbody td::before{content:attr(data-label);font-size:11.5px;color:var(--muted);letter-spacing:.08em;flex-shrink:0;text-align:left}
+  .policy-table tbody td:first-child{padding:12px 14px 4px;align-items:flex-start;text-align:left;border-bottom:1px dashed var(--line);margin-bottom:2px}
+  .policy-table tbody td:first-child::before{display:none}
+  .policy-table tbody td:last-child{border-top:1px dashed var(--line);margin-top:4px;padding-top:10px;justify-content:flex-end}
+  .policy-table tbody td:last-child::before{display:none}
+  .cell-num{white-space:normal}
+  .row-actions{opacity:1;gap:6px}
+  .row-actions .act{width:40px;height:40px}
+  .row-actions svg{width:17px;height:17px}
+  /* 抽屉改为底部上滑 */
+  .drawer{top:auto;left:0;right:0;bottom:0;width:100%;height:94vh;height:94dvh;border-radius:16px 16px 0 0;transform:translateY(102%)}
+  .drawer.show{transform:none}
+  .drawer-head{padding-top:20px;position:relative}
+  .drawer-head::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:40px;height:4px;border-radius:2px;background:var(--line-strong)}
+  .drawer-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .drawer-foot .btn{flex:1;justify-content:center}
+  /* 输入框 16px 防止 iOS 聚焦自动放大 */
+  input,select,textarea{font-size:16px}
+  .stats-band{grid-template-columns:1fr 1fr !important;padding:14px 2px}
+  .stat{padding:10px 14px}
+  .stat:nth-child(2){border-right:none}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+  .stat:nth-child(3),.stat:nth-child(4){border-bottom:none}
+  .stat-value{font-size:23px}
+  .report-sheet{padding:24px 16px}
+  .rt-actions{gap:6px}
+  .rt-actions .btn{flex:1 1 auto;justify-content:center}
+  .rs-table{font-size:11.5px}
+  .rs-table th,.rs-table td{padding:8px 8px}
+  .modal{padding:0}
+  .modal-card{width:100%;max-width:100%;border-radius:14px 14px 0 0;position:fixed;bottom:0;left:0;right:0;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column}
+  .modal-body{max-height:none;flex:1;overflow:auto}
+  .modal-foot{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  .container{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+  .member{min-width:150px}
+  .hero-actions .btn{flex:1 1 140px}
+  .clause-head{flex-direction:column}
+  .clause-title{font-size:19px}
+  .steps{scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .table-wrap,.rs-table-wrap{scrollbar-width:thin}
+}
+@media (max-width:380px){
+  .stats-band{grid-template-columns:1fr !important}
+  .stat{border-right:none !important;border-bottom:1px solid var(--line) !important}
+  .stats-band .stat:last-child{border-bottom:none !important}
+}
+/* 打印 */
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  body{background:#fff}
+  .topbar,.rail-cell,.hero,.stats-band,.report-toolbar,.toast-wrap,.overlay,.drawer,.modal,.no-print{display:none!important}
+  .container{padding:0;max-width:none}
+  .view{display:none!important}
+  #view-report{display:block!important}
+  .report-stage{padding:0;display:block}
+  .report-sheet{width:auto;max-width:none;border:none;box-shadow:none;padding:0}
+  .rs-hero{grid-template-columns:1fr 1fr!important;gap:24px!important}
+  .rs-hero>div:first-child{max-width:290px;margin:0 auto}
+  .rs-clause-list{grid-template-columns:1fr 1fr!important}
+  .rs-table{min-width:0!important}
+  .rs-table-wrap{overflow:visible!important}
+  .rs-cover{margin-bottom:28px}
+  .rs-cover h1{font-size:34px!important}
+  .rs-section{margin-bottom:26px;break-inside:avoid}
+  .rs-table tr{break-inside:avoid}
+  .rs-disclaimer{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-mark">保研室</span><span class="brand-sub">家庭保单条款研读</span></div>
+    <nav class="steps" id="stepsNav">
+      <button class="step active" data-view="collect"><span class="step-no">壹</span>归集保单</button>
+      <button class="step" data-view="verify"><span class="step-no">贰</span>核对信息</button>
+      <button class="step" data-view="clauses"><span class="step-no">叁</span>研读条款</button>
+      <button class="step" data-view="report"><span class="step-no">肆</span>家庭报表</button>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="aiSettingsBtn" title="AI 解读设置" aria-label="AI 解读设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3v2M12 19v2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M3 12h2M19 12h2M5.6 18.4L7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="3.6"/></svg></button>
+      <button class="icon-btn" id="printBtn" title="打印报表" aria-label="打印报表"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg></button>
+      <button class="btn btn-primary" onclick="openPolicyDrawer()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>归集保单</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="view active" id="view-collect">
+    <div class="hero">
+      <div>
+        <div class="hero-kicker">FAMILY POLICY REVIEW · 2026</div>
+        <h1 class="hero-title" id="heroTitle">你的家庭保障体检</h1>
+        <div class="hero-meta">
+          <span id="heroMeta">0 份保单 · 0 位家庭成员</span><span class="dot"></span>
+          <span>最近更新 <b id="heroUpdated">—</b></span><span class="dot"></span>
+          <span id="demoFlag" class="tag neutral" style="display:none">示例数据</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <button class="btn" onclick="openPolicyDrawer()">＋ 归集保单</button>
+        <button class="btn btn-primary" onclick="go('report')">查看家庭报表 →</button>
+      </div>
+    </div>
+
+    <div class="stats-band">
+      <div class="stat"><div class="stat-label">有效保单</div><div class="stat-value"><span id="statPolicies">0</span><span class="unit">份</span></div><div class="stat-note" id="statPoliciesNote">尚未归集</div></div>
+      <div class="stat"><div class="stat-label">年缴保费</div><div class="stat-value"><span id="statPremium">0</span><span class="unit">万元</span></div><div class="stat-note" id="statPremiumNote">占年收入 —</div></div>
+      <div class="stat"><div class="stat-label">累计总保额</div><div class="stat-value"><span id="statCoverage">0</span><span class="unit">万元</span></div><div class="stat-note" id="statCoverageNote">主要保障 —</div></div>
+      <div class="stat"><div class="stat-label">风险评分</div><div class="stat-value"><span id="statScore">—</span><span class="unit" id="statScoreUnit"></span></div><div class="stat-note" id="statScoreNote">录入保单后生成</div></div>
+    </div>
+
+    <div class="workbench">
+      <div class="panel rail-cell">
+        <div class="panel-head"><div class="panel-title">家庭成员</div><span class="section-desc" id="memberCount">0 人</span></div>
+        <div class="panel-body" style="padding:8px 10px 12px">
+          <div class="member-list" id="memberList"></div>
+          <button class="member-add" onclick="openMemberModal()">＋ 添加成员</button>
+        </div>
+      </div>
+      <div class="panel main-cell">
+        <div class="panel-head">
+          <div class="panel-title">保单清单</div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm btn-ghost" onclick="loadDemo()">载入示例</button>
+            <button class="btn btn-sm" onclick="openPolicyDrawer()">新增</button>
+          </div>
+        </div>
+        <div class="table-wrap" id="policyTableWrap"></div>
+      </div>
+      <div class="radar-cell panel">
+        <div class="panel-head"><div class="panel-title">保障结构</div><span class="section-desc">六维覆盖</span></div>
+        <div class="panel-body" id="radarBody"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:26px">
+      <div class="panel-head">
+        <div class="panel-title">家庭风险基准</div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <button class="link-btn" onclick="renameFamily()">重命名家庭</button>
+          <span class="section-desc">用于计算保障缺口，仅保存在本机</span>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="form-grid profile-grid">
+          <div class="field"><label>家庭年收入（万元）</label><input type="number" min="0" step="0.1" id="fIncome" onchange="updateProfile('income',this.value)"></div>
+          <div class="field"><label>年刚性支出（万元）</label><input type="number" min="0" step="0.1" id="fExpense" onchange="updateProfile('expense',this.value)"></div>
+          <div class="field"><label>家庭负债合计（万元）</label><input type="number" min="0" step="0.1" id="fDebt" onchange="updateProfile('debt',this.value)"></div>
+          <div class="field"><label>主要经济支柱</label><select id="fBreadwinner" onchange="updateProfile('breadwinner',this.value)"></select></div>
+        </div>
+        <p class="field-hint" style="margin-top:12px">参考口径：定期寿险建议覆盖「3–5 年家庭刚性支出 ＋ 全部负债」；重疾保额建议不低于 3 倍年收入；百万医疗保额建议 100 万以上。仅为自检参考，不构成投保建议。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-verify">
+    <div class="hero">
+      <div><div class="hero-kicker">STEP 02 · VERIFICATION</div><h1 class="hero-title">先把「在不在、对不对」核对清楚</h1><div class="hero-meta"><span>逐份确认保障状态、缴费情况、受益人与联系方式</span></div></div>
+      <div class="hero-actions"><button class="btn" onclick="go('collect')">← 返回保单清单</button><button class="btn btn-primary" onclick="go('clauses')">进入条款研读 →</button></div>
+    </div>
+    <div class="check-grid" id="verifyGrid"></div>
+    <p class="field-hint" style="margin-top:20px">勾选状态会自动保存。「待确认」的保单建议优先联系保险公司客服或登录官方 App 核实。</p>
+  </section>
+
+  <section class="view" id="view-clauses">
+    <div class="hero">
+      <div><div class="hero-kicker">STEP 03 · CLAUSE READING</div><h1 class="hero-title">把条款翻译成人话</h1><div class="hero-meta"><span>规则库自动识别关键条款 · 可逐项人工修正 · 可选 AI 深度总结</span></div></div>
+      <div class="hero-actions"><button class="btn" onclick="reparseCurrent()">重新识别当前保单</button><button class="btn btn-primary" onclick="go('report')">生成家庭报表 →</button></div>
+    </div>
+    <div class="lookup-bar no-print">
+      <div class="lookup-input">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="docSearch" placeholder="在全部保单条款里搜关键词：免赔额 / 犹豫期 / 猝死 / 既往症…" onkeydown="if(event.key==='Enter'){runDocSearch()}">
+        <button class="btn btn-sm btn-primary" onclick="runDocSearch()">搜索</button>
+      </div>
+      <button class="btn btn-sm" onclick="openFullText()">查看当前保单全文</button>
+    </div>
+    <div id="docSearchResults" class="lookup-results no-print"></div>
+    <div class="clause-layout">
+      <div class="panel policy-picker"><div class="panel-head"><div class="panel-title">选择保单</div></div><div class="panel-body" id="policyPicker" style="padding:8px"></div></div>
+      <div class="panel"><div class="panel-body" id="clauseDetail"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-report">
+    <div class="report-toolbar">
+      <div class="rt-left"><span class="tag green">报表已生成</span><span>基于 <b id="reportCount">0</b> 份保单与当前家庭基准，可导出交付</span></div>
+      <div class="rt-actions">
+        <button class="btn btn-sm" onclick="exportStandalone()">导出独立 HTML</button>
+        <button class="btn btn-sm" onclick="exportLongImage()" id="longImgBtn">导出长图</button>
+        <button class="btn btn-sm" onclick="window.print()">打印 / 存为 PDF</button>
+        <button class="btn btn-sm btn-primary" onclick="go('collect')">返回修改</button>
+      </div>
+    </div>
+    <div class="report-stage"><article class="report-sheet" id="reportSheet"></article></div>
+  </section>
+</main>
+
+<div class="overlay" id="overlay" onclick="closePolicyDrawer()"></div>
+<aside class="drawer" id="policyDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div><div class="drawer-title" id="drawerTitle">归集一份保单</div><div class="drawer-sub">上传条款 PDF、粘贴原文，或直接手动填写关键字段</div></div>
+    <button class="drawer-close" onclick="closePolicyDrawer()" aria-label="关闭"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="mode-tabs" id="modeTabs">
+      <button class="mode-tab active" data-mode="pdf">上传条款 PDF</button>
+      <button class="mode-tab" data-mode="paste">粘贴条款原文</button>
+      <button class="mode-tab" data-mode="manual">手动填写</button>
+    </div>
+    <div class="mode-pane active" id="pane-pdf">
+      <div class="dropzone" id="dropzone">
+        <div class="dz-icon">PDF</div>
+        <div class="dz-title">把保险合同 / 条款 PDF 拖到这里</div>
+        <div class="dz-desc">或点击选择文件 · 全部在浏览器本地解析，不会上传服务器</div>
+        <div class="dz-file" id="dzFile"></div>
+      </div>
+      <input type="file" id="pdfInput" accept="application/pdf,.pdf" style="display:none">
+      <div style="display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn btn-sm" onclick="pickOcr()">拍照 / 扫描件识别（OCR）</button>
+        <span class="field-hint" id="ocrHint">纸质保单可拍照上传，逐页在本地识别成文字</span>
+      </div>
+      <input type="file" id="ocrInput" accept="image/*" multiple style="display:none">
+      <div class="mode-tip">解析后会自动提取「保险责任 / 责任免除 / 等待期 / 犹豫期 / 现金价值 / 免赔额」等段落，并生成白话解读。首次解析需联网加载 PDF 组件；文件只在浏览器本地处理。</div>
+    </div>
+    <div class="mode-pane" id="pane-paste">
+      <div class="field"><label>条款原文（可只粘贴你最关心的章节）</label><textarea id="pasteText" style="min-height:190px" placeholder="例如：第五条 保险责任…… 第六条 责任免除…… 本产品等待期为 90 天……"></textarea></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn btn-gold btn-sm" onclick="parsePasted()">识别条款要点</button></div>
+      <div class="mode-tip">没有电子版？也可以跳过识别，直接在下方「保单基本信息」和「条款要点」里手动填写。</div>
+    </div>
+    <div class="mode-pane" id="pane-manual">
+      <div class="mode-tip">直接填写下方关键字段即可。条款要点可以留空，报表会把缺失项标为「待人工核对」。</div>
+    </div>
+
+    <div class="form-divider" style="margin-top:26px"><span>保单基本信息</span></div>
+    <div class="form-grid" id="policyForm" style="margin-top:16px">
+      <div class="field"><label>保险公司 <span class="req">*</span></label><input id="fInsurer" placeholder="如：平安人寿"></div>
+      <div class="field"><label>产品名称 <span class="req">*</span></label><input id="fProduct" placeholder="如：平安福 2025"></div>
+      <div class="field"><label>险种分类</label><select id="fCategory"><option>寿险</option><option>重疾</option><option>医疗</option><option>意外</option><option>教育</option><option>养老</option><option>财产</option><option>其他</option></select></div>
+      <div class="field"><label>被保人</label><select id="fInsured"></select></div>
+      <div class="field"><label>投保人</label><input id="fApplicant" placeholder="如：张伟"></div>
+      <div class="field"><label>保额（万元）</label><input type="number" min="0" step="1" id="fCoverage" placeholder="如：80"></div>
+      <div class="field"><label>年缴保费（元）</label><input type="number" min="0" step="1" id="fPremium" placeholder="如：9600"></div>
+      <div class="field"><label>缴费年限 / 保障期间</label><div style="display:flex;gap:8px"><input type="number" min="0" step="1" id="fPayYears" placeholder="20 年"><input id="fPolicyYears" placeholder="终身 / 至70岁"></div></div>
+      <div class="field"><label>保单状态</label><select id="fStatus"><option>有效</option><option>待确认</option><option>已失效</option></select></div>
+      <div class="field"><label>受益人</label><input id="fBeneficiary" placeholder="如：法定 / 子女"></div>
+      <div class="form-divider"><span>条款要点（自动识别后可修改）</span></div>
+      <div class="field full"><label>保险责任 · 保什么</label><textarea id="cResponsibility" placeholder="如：身故/全残给付基本保额；重疾确诊给付 100% 保额……"></textarea></div>
+      <div class="field full"><label>责任免除 · 不保什么</label><textarea id="cExclusion" placeholder="如：投保人故意行为、酒驾、战争、先天性疾病……"></textarea></div>
+      <div class="field"><label>等待期 / 观察期</label><textarea id="cWaiting" style="min-height:64px" placeholder="如：90 天"></textarea></div>
+      <div class="field"><label>犹豫期</label><textarea id="cHesitation" style="min-height:64px" placeholder="如：15 天"></textarea></div>
+      <div class="field"><label>现金价值</label><textarea id="cCashValue" style="min-height:64px" placeholder="如：第 10 年约为已交保费的 70%"></textarea></div>
+      <div class="field"><label>免赔额 / 赔付比例</label><textarea id="cDeductible" style="min-height:64px" placeholder="如：年度免赔 1 万元"></textarea></div>
+      <div class="field"><label>续保条件</label><textarea id="cRenewal" style="min-height:64px" placeholder="如：保证续保 6 年"></textarea></div>
+      <div class="field"><label>其他需注意条款</label><textarea id="cOther" style="min-height:64px" placeholder="如：如实告知、受益人变更、减保规则……"></textarea></div>
+    </div>
+  </div>
+  <div class="drawer-foot">
+    <span class="field-hint" id="drawerStatus">支持 PDF / 粘贴 / 手填</span>
+    <div style="display:flex;gap:10px"><button class="btn" onclick="closePolicyDrawer()">取消</button><button class="btn btn-primary" onclick="savePolicy()">保存并研读</button></div>
+  </div>
+</aside>
+
+<div class="modal" id="memberModal">
+  <div class="modal-card" style="width:460px">
+    <div class="modal-head"><h3 id="memberModalTitle">添加家庭成员</h3><button class="drawer-close" onclick="closeMemberModal()" aria-label="关闭"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field"><label>姓名 <span class="req">*</span></label><input id="mName" placeholder="如：张伟"></div>
+        <div class="field"><label>年龄</label><input type="number" min="0" max="120" id="mAge" placeholder="如：38"></div>
+        <div class="field"><label>家庭角色</label><select id="mRole"><option>父亲</option><option>母亲</option><option>儿子</option><option>女儿</option><option>丈夫</option><option>妻子</option><option>本人</option><option>其他</option></select></div>
+        <div class="field"><label>关系</label><select id="mRelation"><option>本人</option><option>配偶</option><option>子女</option><option>父母</option><option>其他</option></select></div>
+        <div class="field full" style="flex-direction:row;align-items:center;gap:8px;display:flex"><input type="checkbox" id="mBreadwinner" style="width:15px;height:15px;accent-color:var(--ink-3)"><label for="mBreadwinner" style="font-size:12.5px;color:var(--text-2)">设为主要经济支柱</label></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger-ghost" id="memberDeleteBtn" style="margin-right:auto;display:none" onclick="deleteMember()">删除成员</button>
+      <button class="btn" onclick="closeMemberModal()">取消</button>
+      <button class="btn btn-primary" id="memberSaveBtn" onclick="saveMember()">添加成员</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="aiModal">
+  <div class="modal-card">
+    <div class="modal-head"><h3>AI 深度解读（可选）</h3><button class="drawer-close" onclick="closeAiModal()" aria-label="关闭"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="modal-body">
+      <p class="ai-warn">纯前端应用会把 Key 保存在本机 localStorage，存在被本机其他页面读取的风险。正式场景建议通过自己的后端代理转发，并把接口地址指向代理。</p>
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="field"><label>接口地址（OpenAI 兼容）</label><input id="aiEndpoint" placeholder="https://api.openai.com/v1"></div>
+        <div class="field"><label>模型</label><input id="aiModel" placeholder="gpt-4o-mini"></div>
+        <div class="field"><label>API Key</label><input id="aiKey" type="password" placeholder="sk-..."></div>
+      </div>
+      <p class="field-hint" style="margin-top:12px">配置后，在「研读条款」页可对单张保单生成 AI 白话总结。不配置则只使用本地规则库，功能不受影响。</p>
+    </div>
+    <div class="modal-foot"><button class="btn btn-danger-ghost" onclick="clearAiConfig()">清除配置</button><button class="btn btn-primary" onclick="saveAiConfig()">保存配置</button></div>
+  </div>
+</div>
+
+<div class="modal" id="fullTextModal">
+  <div class="modal-card" style="width:860px">
+    <div class="modal-head"><h3 id="ftTitle">条款全文</h3><button class="drawer-close" onclick="closeFullText()" aria-label="关闭"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="lookup-input" style="margin-bottom:12px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+        <input id="ftSearch" placeholder="在本文中查找关键词，回车跳到下一处" oninput="renderFullText()" onkeydown="if(event.key==='Enter'){ftNext()}">
+        <span class="field-hint" id="ftCount" style="white-space:nowrap;padding-right:6px"></span>
+      </div>
+      <div class="ft-toc" id="ftToc"></div>
+      <div class="ft-body" id="ftBody"></div>
+    </div>
+    <div class="modal-foot"><button class="btn" onclick="closeFullText()">关闭</button></div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+<script>
+/* ===== 保研室 ===== */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const uid = () => Math.random().toString(36).slice(2, 9);
+const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+const trimText = (s, n) => { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n) + '…' : s; };
+const money = n => (Number(n) || 0).toLocaleString('zh-CN');
+const LS_KEY = 'baoyanshi:v1';
+const AI_KEY = 'baoyanshi:ai';
+const CATS = ['寿险', '重疾', '医疗', '意外', '教育', '养老', '财产', '其他'];
+const CLAUSE_DEFS = [
+  { key: 'responsibility', label: '保险责任', hint: '保什么' },
+  { key: 'exclusion', label: '责任免除', hint: '不保什么' },
+  { key: 'waiting', label: '等待期', hint: '多久后生效' },
+  { key: 'hesitation', label: '犹豫期', hint: '可全额退保' },
+  { key: 'cashValue', label: '现金价值', hint: '退保能拿多少' },
+  { key: 'deductible', label: '免赔额', hint: '先自付多少' },
+  { key: 'renewal', label: '续保条件', hint: '能否续保' },
+  { key: 'other', label: '其他条款', hint: '告知/受益人等' }
+];
+const state = {
+  profile: { name: '', income: 0, expense: 0, debt: 0, breadwinner: '' },
+  members: [], policies: [], activePolicyId: null, demo: false, updatedAt: 0
+};
+const ui = { editingPolicyId: null, editingMemberId: null, draftRaw: '', mode: 'pdf', busy: false, ftPolicyId: null, ftRaw: '', ftIndex: 0 };
+
+function loadState() {
+  try {
+    const data = JSON.parse(localStorage.getItem(LS_KEY) || 'null');
+    if (data) {
+      state.profile = Object.assign({ name: '', income: 0, expense: 0, debt: 0, breadwinner: '' }, data.profile || {});
+      state.members = Array.isArray(data.members) ? data.members : [];
+      state.policies = Array.isArray(data.policies) ? data.policies : [];
+      state.activePolicyId = data.activePolicyId || (state.policies[0] && state.policies[0].id) || null;
+      state.demo = !!data.demo;
+      state.updatedAt = data.updatedAt || 0;
+    }
+  } catch (e) { console.warn(e); }
+}
+function saveState() {
+  state.updatedAt = Date.now();
+  try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) { toast('本地存储写入失败', 'err'); }
+  updateHero();
+}
+function getAiConfig() { try { return JSON.parse(localStorage.getItem(AI_KEY) || '{}'); } catch (e) { return {}; } }
+
+function toast(msg, type) {
+  const el = document.createElement('div');
+  el.className = 'toast' + (type ? ' ' + type : '');
+  el.textContent = msg;
+  $('#toastWrap').appendChild(el);
+  requestAnimationFrame(() => el.classList.add('show'));
+  setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 320); }, 2600);
+}
+function fmtDate(ts) {
+  if (!ts) return '—';
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function memberById(id) { return state.members.find(m => m.id === id); }
+function memberName(id) { const m = memberById(id); return m ? m.name : '未指定'; }
+function activePolicies() { return state.policies.filter(p => p.status !== '已失效'); }
+function go(view) {
+  $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
+  $$('.step').forEach(s => s.classList.toggle('active', s.dataset.view === view));
+  if (view === 'verify') renderVerify();
+  if (view === 'clauses') { renderPicker(); renderClauseDetail(); }
+  if (view === 'report') renderReport();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* 条款规则库 */
+const KW = {
+  responsibility: ['保险责任', '保障责任', '我们提供的保障', '给付保险金'],
+  exclusion: ['责任免除', '除外责任', '不承担给付保险金', '不承担保险责任', '不予给付'],
+  waiting: ['等待期', '观察期'],
+  hesitation: ['犹豫期'],
+  cashValue: ['现金价值'],
+  deductible: ['免赔额', '免赔率', '赔付比例'],
+  renewal: ['续保', '保证续保'],
+  other: ['如实告知', '受益人', '减保', '保单贷款']
+};
+function extractDays(text, kws) {
+  if (!text) return 0;
+  for (const kw of kws) {
+    let m = text.match(new RegExp(kw + '[^0-9]{0,14}(\\d{1,3})\\s*(?:天|日)'));
+    if (m) return Number(m[1]);
+    m = text.match(new RegExp('(\\d{1,3})\\s*(?:天|日)[^。；]{0,10}' + kw));
+    if (m) return Number(m[1]);
+  }
+  return 0;
+}
+function extractAmount(text) {
+  if (!text) return 0;
+  let m = text.match(/(\d+(?:\.\d+)?)\s*万/);
+  if (m) return Math.round(Number(m[1]) * 10000);
+  m = text.match(/(\d{3,7})\s*元/);
+  return m ? Number(m[1]) : 0;
+}
+function clauseState(p, key) {
+  const val = String((p.clauses || {})[key] || '').trim();
+  if (!val) return 'empty';
+  if (key === 'waiting') { const d = extractDays(val, KW.waiting); return d >= 180 ? 'red' : d >= 90 ? 'amber' : 'green'; }
+  if (key === 'hesitation') { const d = extractDays(val, KW.hesitation); return d && d < 15 ? 'amber' : 'green'; }
+  if (key === 'deductible') { return extractAmount(val) >= 10000 ? 'amber' : 'green'; }
+  if (key === 'renewal') { return (p.category === '医疗' && !val.includes('保证续保')) ? 'amber' : 'green'; }
+  return 'green';
+}
+function clauseNote(p, key) {
+  const val = String((p.clauses || {})[key] || '').trim();
+  const cat = p.category || '其他';
+  if (key === 'responsibility') {
+    const map = {
+      '寿险': '以身故 / 全残为给付条件，保险金给受益人；重点看保额、免责与等待期。',
+      '重疾': '确诊即赔的前提是「符合条款对疾病的定义」，病种定义、分组与等待期是关键。',
+      '医疗': '报销型：先社保后商保，重点看免赔额、报销比例、医院范围。',
+      '意外': '必须同时满足「外来的、突发的、非本意的、非疾病的」，猝死通常不算意外。',
+      '教育': '按约定年龄固定领取，流动性差，提前退保只退现金价值。',
+      '养老': '退休后按期领取，开始领取后现金价值下降，退保不划算。'
+    };
+    return map[cat] || '保障项目、给付比例与给付条件都写在保险责任里，理赔以此为准。';
+  }
+  if (key === 'exclusion') return '这些情形不赔，是理赔纠纷高发区。原文：' + trimText(val, 44);
+  if (key === 'waiting') { const d = extractDays(val, KW.waiting); return `${d ? d + ' 天' : '条款未写明天数'}；等待期内因疾病出险通常不赔，意外一般不受等待期限制。`; }
+  if (key === 'hesitation') { const d = extractDays(val, KW.hesitation); return `${d ? d + ' 天' : '条款未写明天数'}；犹豫期内退保可全额退保费（扣工本费），过后只退现金价值。`; }
+  if (key === 'cashValue') return '退保能拿回的钱，前期通常远低于已交保费，退保一定会有损失。';
+  if (key === 'deductible') { const a = extractAmount(val); return `${a ? '约 ' + (a / 10000) + ' 万元' : '条款未写明金额'}；先自付免赔额，超出部分才按约定比例报销。`; }
+  if (key === 'renewal') return val.includes('保证续保') ? '写明保证续保，稳定性较好；仍需注意保证续保期限与费率调整规则。' : '未写明保证续保：理赔后或产品停售后，可能无法继续投保。';
+  return '如实告知、受益人指定、减保与保单贷款等规则，会影响理赔和资金灵活性。';
+}
+function clauseFindings(p) {
+  const f = [];
+  const c = p.clauses || {};
+  if (p.status === '已失效') f.push({ level: 'red', text: '保单已失效，保障已中断' });
+  if (p.status === '待确认') f.push({ level: 'amber', text: '保单状态待确认，建议尽快核实' });
+  if (!String(c.responsibility || '').trim()) f.push({ level: 'red', text: '未识别到保险责任条款，需人工核对' });
+  if (!String(c.exclusion || '').trim()) f.push({ level: 'amber', text: '未识别到责任免除条款，理赔边界不清' });
+  const w = extractDays(c.waiting, KW.waiting);
+  if (w >= 180) f.push({ level: 'red', text: `等待期 ${w} 天偏长` });
+  else if (w >= 90) f.push({ level: 'amber', text: `等待期 ${w} 天较长` });
+  const h = extractDays(c.hesitation, KW.hesitation);
+  if (h && h < 15) f.push({ level: 'amber', text: `犹豫期仅 ${h} 天` });
+  const d = extractAmount(c.deductible);
+  if (d >= 10000) f.push({ level: 'amber', text: `免赔额 ${(d / 10000)} 万元较高` });
+  if (p.category === '医疗' && c.renewal && !String(c.renewal).includes('保证续保')) f.push({ level: 'amber', text: '医疗险不保证续保' });
+  return f;
+}
+function policyRisk(p) {
+  if (p.status === '已失效') return { level: 'red', label: '已失效' };
+  const f = clauseFindings(p);
+  if (f.some(x => x.level === 'red')) return { level: 'red', label: '高风险' };
+  if (p.status === '待确认') return { level: 'amber', label: '待确认' };
+  if (f.some(x => x.level === 'amber')) return { level: 'amber', label: '待核对' };
+  return { level: 'green', label: '正常' };
+}
+
+/* 评分 */
+function benchmark() {
+  const { income, expense, debt } = state.profile;
+  const inc = Number(income) || 0, exp = Number(expense) || 0, dbt = Number(debt) || 0;
+  const ci = inc || 30, ex = exp || 15;
+  return { life: Math.max(4 * ex + dbt, 2 * ci, 100), ci: Math.max(3 * ci, 100), medical: 200, accident: Math.max(ci, 100), education: 100, pension: 100, incomplete: !inc || !exp };
+}
+function computeScores() {
+  const b = benchmark();
+  const sums = {}; CATS.forEach(c => sums[c] = 0);
+  activePolicies().forEach(p => { sums[p.category] = (sums[p.category] || 0) + (Number(p.coverage) || 0); });
+  const defs = [
+    { key: '寿险', value: sums['寿险'], need: b.life, weight: .22 },
+    { key: '重疾', value: sums['重疾'], need: b.ci, weight: .22 },
+    { key: '医疗', value: sums['医疗'], need: b.medical, weight: .16 },
+    { key: '意外', value: sums['意外'], need: b.accident, weight: .14 },
+    { key: '教育', value: sums['教育'], need: b.education, weight: .13 },
+    { key: '养老', value: sums['养老'], need: b.pension, weight: .13 }
+  ];
+  const dims = defs.map(d => Object.assign({}, d, { score: clamp(Math.round(d.value / d.need * 100), 0, 100), gap: Math.max(0, Math.round((d.need - d.value) * 10) / 10) }));
+  const total = state.policies.length ? Math.round(dims.reduce((a, d) => a + d.score * d.weight, 0)) : null;
+  return { dims, total, bench: b };
+}
+function scoreLevel(s) {
+  if (s === null || s === undefined) return { key: 'neutral', text: '待评估' };
+  if (s >= 75) return { key: 'green', text: '保障较完整' };
+  if (s >= 55) return { key: 'amber', text: '存在明显缺口' };
+  return { key: 'red', text: '缺口较大' };
+}
+
+function updateHero() {
+  const name = (state.profile.name || '').trim();
+  const title = !name ? '你的家庭保障体检' : (name.endsWith('家') ? name + '的家庭保障体检' : name + '保障体检');
+  $('#heroTitle').textContent = title;
+  $('#heroMeta').textContent = `${state.policies.length} 份保单 · ${state.members.length} 位家庭成员`;
+  $('#heroUpdated').textContent = fmtDate(state.updatedAt);
+  $('#demoFlag').style.display = state.demo ? '' : 'none';
+  $('#reportCount').textContent = state.policies.length;
+}
+function renderStats() {
+  const act = activePolicies();
+  const pending = state.policies.filter(p => p.status === '待确认').length;
+  const premium = act.reduce((a, p) => a + (Number(p.premium) || 0), 0);
+  const coverage = act.reduce((a, p) => a + (Number(p.coverage) || 0), 0);
+  const scores = computeScores();
+  $('#statPolicies').textContent = act.length;
+  $('#statPoliciesNote').textContent = pending ? `${pending} 份待确认` : (act.length ? '全部为有效状态' : '尚未归集');
+  $('#statPoliciesNote').className = 'stat-note' + (pending ? ' warn' : '');
+  $('#statPremium').textContent = (premium / 10000).toFixed(1);
+  const inc = Number(state.profile.income) || 0;
+  const ratio = inc ? Math.round(premium / (inc * 10000) * 100) : 0;
+  $('#statPremiumNote').textContent = inc ? `占家庭年收入 ${ratio}%` : '补充年收入后可测算';
+  $('#statPremiumNote').className = 'stat-note' + (ratio > 15 ? ' danger' : inc ? ' up' : '');
+  $('#statCoverage').textContent = Math.round(coverage);
+  const top = ['寿险', '重疾', '医疗'].map(c => ({ c, v: act.filter(p => p.category === c).reduce((a, p) => a + (Number(p.coverage) || 0), 0) })).sort((a, b) => b.v - a.v)[0];
+  $('#statCoverageNote').textContent = top && top.v ? `最高：${top.c} ${Math.round(top.v)} 万` : '主要保障 —';
+  const lv = scoreLevel(scores.total);
+  $('#statScore').textContent = scores.total === null ? '—' : scores.total;
+  $('#statScoreUnit').textContent = scores.total === null ? '' : '分';
+  $('#statScoreNote').textContent = lv.text;
+  $('#statScoreNote').className = 'stat-note' + (lv.key === 'green' ? ' up' : lv.key === 'amber' ? ' warn' : lv.key === 'red' ? ' danger' : '');
+}
+function renderMembers() {
+  const wrap = $('#memberList');
+  $('#memberCount').textContent = state.members.length + ' 人';
+  if (!state.members.length) { wrap.innerHTML = `<p class="field-hint" style="padding:8px 10px">还没有家庭成员。添加成员后，才能把保单归属到具体的人。</p>`; return; }
+  wrap.innerHTML = state.members.map((m, i) => {
+    const count = state.policies.filter(p => p.insuredId === m.id).length;
+    const isBw = m.breadwinner || state.profile.breadwinner === m.id;
+    return `<div class="member" title="点击编辑成员" onclick="openMemberModal('${m.id}')">
+      <div class="avatar ${i % 3 === 1 ? 'alt' : i % 3 === 2 ? 'alt2' : ''}">${esc(m.name.slice(0, 1))}</div>
+      <div class="member-info"><div class="member-name">${esc(m.name)}${isBw ? '<span class="role-chip">经济支柱</span>' : ''}</div>
+      <div class="member-sub">${esc(m.role || '成员')} · ${m.age ? m.age + ' 岁 · ' : ''}保单 ${count} 份</div></div>
+    </div>`;
+  }).join('');
+}
+function policyRow(p) {
+  const risk = policyRisk(p);
+  return `<tr>
+    <td><span class="cell-product">${esc(p.product)}</span><span class="cell-sub">${esc(p.insurer)}</span></td>
+    <td data-label="险种"><span class="cat-dot cat-${esc(p.category)}"></span>${esc(p.category)}</td>
+    <td data-label="被保人">${esc(memberName(p.insuredId))}</td>
+    <td data-label="保额" class="cell-num">${p.coverage ? Number(p.coverage) : '—'}<span class="u">${p.coverage ? '万' : ''}</span></td>
+    <td data-label="年缴保费" class="cell-num">${p.premium ? money(p.premium) : '—'}<span class="u">${p.premium ? '元/年' : ''}</span></td>
+    <td data-label="状态"><span class="tag ${risk.level}">${risk.label}</span></td>
+    <td><div class="row-actions">
+      <button class="act" title="研读条款" onclick="openClauseFor('${p.id}')">${icon('book')}</button>
+      <button class="act" title="编辑保单" onclick="openPolicyDrawer('${p.id}')">${icon('edit')}</button>
+      <button class="act del" title="删除保单" onclick="removePolicy('${p.id}')">${icon('trash')}</button>
+    </div></td>
+  </tr>`;
+}
+function renderPolicyTable() {
+  const wrap = $('#policyTableWrap');
+  if (!state.policies.length) {
+    wrap.innerHTML = `<div class="empty">
+      <div class="empty-mark">保单</div><div class="empty-title">先把这个家的保单归集起来</div>
+      <p class="empty-desc">上传条款 PDF、粘贴条款原文，或手动填写关键字段。所有数据只保存在你自己的浏览器里。</p>
+      <div class="empty-actions">
+        <button class="btn btn-primary" onclick="openPolicyDrawer(null,'pdf')">上传条款 PDF</button>
+        <button class="btn" onclick="openPolicyDrawer(null,'paste')">粘贴条款原文</button>
+        <button class="btn" onclick="openPolicyDrawer(null,'manual')">手动填写</button>
+        <button class="btn btn-ghost" onclick="loadDemo()">载入示例数据</button>
+      </div></div>`;
+    return;
+  }
+  wrap.innerHTML = `<table class="policy-table"><thead><tr><th>产品 / 保险公司</th><th>险种</th><th>被保人</th><th>保额</th><th>年缴保费</th><th>状态</th><th></th></tr></thead><tbody>${state.policies.map(policyRow).join('')}</tbody></table>`;
+}
+function radarSVG() {
+  const cx = 170, cy = 152, R = 100, dims = computeScores().dims, n = 6;
+  const pt = (i, score) => { const a = (-90 + i * 60) * Math.PI / 180, r = R * score / 100; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  const poly = score => Array.from({ length: n }, (_, i) => pt(i, score).map(v => v.toFixed(1)).join(',')).join(' ');
+  let grid = '';
+  [25, 50, 75, 100].forEach(s => { grid += `<polygon points="${poly(s)}" fill="none" stroke="${s === 100 ? '#C9C0AC' : '#E4DDCE'}" stroke-width="${s === 100 ? 1 : .8}"/>`; });
+  let axes = '';
+  for (let i = 0; i < n; i++) { const [x, y] = pt(i, 100); axes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#E4DDCE" stroke-width=".8"/>`; }
+  const anchors = ['middle', 'start', 'start', 'middle', 'end', 'end'];
+  let labels = '';
+  dims.forEach((d, i) => {
+    const a = (-90 + i * 60) * Math.PI / 180;
+    const lx = cx + (R + 26) * Math.cos(a), ly = cy + (R + 26) * Math.sin(a) + (Math.sin(a) > .7 ? 4 : 0);
+    labels += `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchors[i]}" font-size="11.5" fill="#4D5A53" font-family="'Noto Sans SC',sans-serif" letter-spacing="1">${esc(d.key)}</text>`;
+    if (d.value > 0) labels += `<text x="${lx.toFixed(1)}" y="${(ly + 13).toFixed(1)}" text-anchor="${anchors[i]}" font-size="9" fill="#A39A88">${Math.round(d.value)}万</text>`;
+  });
+  let dots = '';
+  dims.forEach((d, i) => { const [x, y] = pt(i, d.score); dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#2F6B57"/>`; });
+  const dataPoly = dims.map((d, i) => pt(i, d.score).map(v => v.toFixed(1)).join(',')).join(' ');
+  return `<svg class="radar-svg" viewBox="0 0 340 310" role="img" aria-label="家庭保障结构雷达图">${grid}${axes}
+    <polygon points="${poly(80)}" fill="none" stroke="#B08D57" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>
+    <polygon points="${dataPoly}" fill="rgba(47,107,87,.16)" stroke="#2F6B57" stroke-width="1.6" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+}
+function renderRadar() {
+  const body = $('#radarBody');
+  if (!state.policies.length) {
+    body.innerHTML = `<div class="empty" style="padding:34px 8px"><div class="empty-mark" style="font-size:22px">六维</div><p class="empty-desc" style="margin-top:10px">归集保单后，这里会显示寿险 / 重疾 / 医疗 / 意外 / 教育 / 养老的覆盖情况。</p></div>`;
+    return;
+  }
+  const { total } = computeScores(), lv = scoreLevel(total), pct = total === null ? 0 : total;
+  const color = lv.key === 'green' ? '#2C6E4F' : lv.key === 'amber' ? '#A96A1F' : '#A63A2B';
+  const C = 2 * Math.PI * 26;
+  body.innerHTML = `<div class="radar-wrap">${radarSVG()}<div class="radar-legend"><span><i class="now"></i>当前配置</span><span><i class="bench"></i>参考线 80</span></div></div>
+    <div class="score-strip"><div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#E7E0D1" stroke-width="5"/><circle cx="32" cy="32" r="26" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}"/></svg><div class="num" style="color:${color}">${total === null ? '—' : total}</div></div>
+    <div class="score-copy">综合评分 <b>${total === null ? '待评估' : total + ' 分'}</b>（${lv.text}）<br>评分为自检参考，不构成投保或核保结论。</div></div>`;
+}
+function renderProfile() {
+  $('#fIncome').value = state.profile.income || '';
+  $('#fExpense').value = state.profile.expense || '';
+  $('#fDebt').value = state.profile.debt || '';
+  const sel = $('#fBreadwinner');
+  sel.innerHTML = ['<option value="">未指定</option>'].concat(state.members.map(m => `<option value="${m.id}">${esc(m.name)}（${esc(m.role || '成员')}）</option>`)).join('');
+  sel.value = state.profile.breadwinner || '';
+}
+function updateProfile(field, value) {
+  state.profile[field] = field === 'breadwinner' ? value : (Number(value) || 0);
+  if (field === 'breadwinner') state.members.forEach(m => m.breadwinner = (m.id === value));
+  saveState(); renderStats(); renderRadar(); renderMembers();
+}
+const VERIFY_ITEMS = [
+  { key: 'status', label: '保单状态为「有效」，未停缴 / 未失效' },
+  { key: 'premium', label: '缴费金额、缴费账户与扣款日无误' },
+  { key: 'beneficiary', label: '受益人已明确指定（而非默认法定）' },
+  { key: 'contact', label: '手机号 / 地址等联系信息为最新' }
+];
+function renderVerify() {
+  const grid = $('#verifyGrid');
+  if (!state.policies.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><div class="empty-title">还没有可核对的保单</div><p class="empty-desc">先回到「归集保单」，添加至少一份保单。</p><button class="btn btn-primary" onclick="go('collect')">去归集保单</button></div>`;
+    return;
+  }
+  grid.innerHTML = state.policies.map(p => {
+    const v = p.verified || {};
+    return `<div class="check-card"><h4>${esc(p.product)}</h4><div class="cc-sub">${esc(p.insurer)} · ${esc(memberName(p.insuredId))} · ${esc(p.category)}</div>
+      ${VERIFY_ITEMS.map(it => `<label class="check-row ${v[it.key] ? 'done' : ''}"><input type="checkbox" ${v[it.key] ? 'checked' : ''} onchange="toggleVerify('${p.id}','${it.key}',this.checked)"><span>${it.label}</span></label>`).join('')}
+      ${p.status === '待确认' ? '<div class="check-note">该保单状态为「待确认」，建议优先联系保险公司核实。</div>' : ''}</div>`;
+  }).join('');
+}
+function toggleVerify(id, key, checked) {
+  const p = state.policies.find(x => x.id === id);
+  if (!p) return;
+  p.verified = p.verified || {};
+  p.verified[key] = !!checked;
+  saveState(); renderVerify();
+}
+
+/* 条款定位 */
+function findExcerpt(text, keywords) {
+  if (!text) return '';
+  const t = String(text).replace(/\r/g, '');
+  for (const kw of keywords) {
+    const i = t.indexOf(kw);
+    if (i < 0) continue;
+    let seg = t.slice(i, i + 260);
+    const re = /第[一二三四五六七八九十百零〇\d]+[条章节]/g;
+    let m, cut = -1;
+    while ((m = re.exec(seg))) { if (m.index > 4) { cut = m.index; break; } }
+    if (cut > 0) seg = seg.slice(0, cut);
+    const heads = ['保险责任', '责任免除', '等待期', '犹豫期', '现金价值', '免赔额', '续保', '如实告知', '受益人'];
+    let cut2 = -1;
+    heads.forEach(h => { if (h === kw) return; const idx = seg.indexOf(h, 4); if (idx > 0 && (cut2 < 0 || idx < cut2)) cut2 = idx; });
+    if (cut2 > 0) seg = seg.slice(0, cut2);
+    seg = seg.replace(/\s+/g, ' ').trim();
+    if (seg.length > 120) {
+      const p = Math.max(seg.lastIndexOf('。', 120), seg.lastIndexOf('；', 120));
+      seg = p > 30 ? seg.slice(0, p + 1) : seg.slice(0, 120) + '…';
+    }
+    return seg;
+  }
+  return '';
+}
+function extractClauses(text) {
+  const out = {}, shortKeys = ['waiting', 'hesitation', 'cashValue', 'deductible', 'renewal'];
+  CLAUSE_DEFS.forEach(d => {
+    let ex = findExcerpt(text, KW[d.key]);
+    if (ex && shortKeys.includes(d.key)) { const cut = ex.indexOf('。'); if (cut > 3) ex = ex.slice(0, cut + 1); }
+    if (ex) out[d.key] = ex;
+  });
+  return out;
+}
+function detectMeta(text) {
+  const insurers = ['平安', '中国人寿', '国寿', '泰康', '太平洋', '太保', '新华', '太平', '友邦', '中意', '工银', '招商信诺', '中信保诚', '阳光', '华夏', '富德生命', '人保', '众安', '复星联合', '弘康', '信泰', '百年', '同方全球', '中英', '中宏', '建信', '交银'];
+  let insurer = insurers.find(n => text.includes(n)) || '';
+  if (!insurer) { const im = text.match(/([\u4e00-\u9fa5]{2,10}(?:人寿|财险|财产|健康|养老)?保险(?:股份)?有限公司)/); if (im) insurer = im[1].replace(/保险(?:股份)?有限公司$/, ''); }
+  let product = '';
+  const pm = text.match(/产品名称[：:]\s*([^\n，。；]{2,40}?)(?=\s*第[一二三四五六七八九十百零〇\d]|。|；|$)/);
+  if (pm) product = pm[1].trim();
+  if (!product) { const pm1 = text.match(/产品名称[：:]\s*([^\s，。；]{2,30})/); if (pm1) product = pm1[1].trim(); }
+  if (!product) { const pm2 = text.match(/([^\n。；，]{2,28}?(?:重疾险|医疗险|意外险|教育金|养老年金|终身寿险|两全保险|保险))(?=\s|，|。|；|$)/); if (pm2) product = pm2[1].trim(); }
+  let category = '其他';
+  if (/重疾|重大疾病/.test(text)) category = '重疾';
+  else if (/意外/.test(text)) category = '意外';
+  else if (/医疗|住院|报销/.test(text)) category = '医疗';
+  else if (/教育|大学教育金/.test(text)) category = '教育';
+  else if (/养老|年金/.test(text)) category = '养老';
+  else if (/寿险|身故|全残/.test(text)) category = '寿险';
+  return { insurer, product, category };
+}
+
+/* 研读页 */
+function renderPicker() {
+  const wrap = $('#policyPicker');
+  if (!state.policies.length) { wrap.innerHTML = `<p class="field-hint" style="padding:10px">暂无保单，请先归集。</p>`; return; }
+  if (!state.policies.some(p => p.id === state.activePolicyId)) state.activePolicyId = state.policies[0].id;
+  wrap.innerHTML = state.policies.map(p => `<button class="picker-item ${p.id === state.activePolicyId ? 'active' : ''}" onclick="selectPolicy('${p.id}')"><div class="pi-name">${esc(p.product)}</div><div class="pi-sub">${esc(p.insurer)} · ${esc(memberName(p.insuredId))} · ${p.coverage ? p.coverage + ' 万' : '保额未填'}</div></button>`).join('');
+}
+function selectPolicy(id) { state.activePolicyId = id; renderPicker(); renderClauseDetail(); }
+function currentPolicy() { return state.policies.find(p => p.id === state.activePolicyId) || null; }
+function openClauseFor(id) { state.activePolicyId = id; try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {} go('clauses'); }
+function clauseCard(p, d) {
+  const val = String((p.clauses || {})[d.key] || '').trim(), st = clauseState(p, d.key);
+  const tagCls = st === 'empty' ? 'neutral' : st;
+  const tagText = st === 'empty' ? '未识别' : st === 'red' ? '需重点看' : st === 'amber' ? '需确认' : '已识别';
+  const body = val ? `<span class="excerpt">${esc(val)}</span><div class="cc-plain">${esc(clauseNote(p, d.key))}</div>`
+    : `<div class="cc-plain" style="background:var(--paper-2)">未识别到「${esc(d.label)}」原文，建议对照合同补充；缺失项会进入报表的「待人工核对」。</div>`;
+  return `<div class="clause-card state-${st}" id="cc-${p.id}-${d.key}">
+    <div class="cc-head"><div><span class="cc-name">${esc(d.label)}</span> <span class="field-hint">· ${esc(d.hint)}</span></div><span class="tag ${tagCls}">${tagText}</span></div>
+    <div class="cc-body">${body}</div>
+    <div class="cc-edit"><textarea id="ce-${p.id}-${d.key}">${esc(val)}</textarea><div class="cc-edit-actions"><button class="btn btn-sm" onclick="toggleClauseEdit('${p.id}','${d.key}')">取消</button><button class="btn btn-sm btn-primary" onclick="saveClause('${p.id}','${d.key}')">保存</button></div></div>
+    <div class="cc-actions"><button class="btn btn-sm btn-ghost" onclick="toggleClauseEdit('${p.id}','${d.key}')">${val ? '修正原文' : '补充原文'}</button></div>
+  </div>`;
+}
+function toggleClauseEdit(id, key) { const c = document.getElementById(`cc-${id}-${key}`); if (c) c.classList.toggle('editing'); }
+function saveClause(id, key) {
+  const p = state.policies.find(x => x.id === id), ta = document.getElementById(`ce-${id}-${key}`);
+  if (!p || !ta) return;
+  p.clauses = p.clauses || {};
+  p.clauses[key] = ta.value.trim();
+  saveState(); renderClauseDetail(); renderPolicyTable(); renderRadar(); renderStats();
+  toast('条款已保存', 'ok');
+}
+function renderClauseDetail() {
+  const box = $('#clauseDetail'), p = currentPolicy();
+  if (!p) {
+    box.innerHTML = `<div class="empty"><div class="empty-mark">条款</div><div class="empty-title">还没有可研读的保单</div><p class="empty-desc">归集一份保单后，这里会按「保险责任 / 责任免除 / 等待期 / 犹豫期 / 现金价值 / 免赔额 / 续保 / 其他」逐项拆解，并给出白话解读。</p><button class="btn btn-primary" onclick="openPolicyDrawer()">归集第一份保单</button></div>`;
+    return;
+  }
+  const risk = policyRisk(p);
+  const identified = CLAUSE_DEFS.filter(d => String((p.clauses || {})[d.key] || '').trim()).length;
+  const risky = clauseFindings(p).length;
+  const cfg = getAiConfig();
+  box.innerHTML = `<div class="clause-head"><div><div class="clause-title">${esc(p.product)}</div>
+    <div class="clause-meta"><span>${esc(p.insurer)}</span><span>${esc(p.category)}</span><span>被保人 ${esc(memberName(p.insuredId))}</span><span>保额 ${p.coverage ? p.coverage + ' 万' : '—'}</span><span>年缴 ${p.premium ? money(p.premium) + ' 元' : '—'}</span></div></div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="tag ${risk.level}">${risk.label}</span><button class="btn btn-sm" onclick="openFullText('${p.id}')">查看全文</button><button class="btn btn-sm" onclick="openPolicyDrawer('${p.id}')">编辑保单</button></div></div>
+    <div class="clause-summary">已识别 <b>${identified}/8</b> 项关键条款${risky ? `，其中 <b>${risky}</b> 项需要重点确认` : '，未发现结构性风险'}。规则库只负责「定位 + 提示」，<b>理赔与给付以条款原文为准</b>；缺失项会进入报表的待核对清单。</div>
+    <div class="clause-grid">${CLAUSE_DEFS.map(d => clauseCard(p, d)).join('')}</div>
+    <div class="ai-box"><div class="ab-copy"><b>AI 深度解读（可选）</b><br>${cfg.key ? '用当前配置的模型，把这份保单的条款总结成一段人话。' : '尚未配置模型。可先用规则库；配置后可一键生成白话总结。'}</div><button class="btn ${cfg.key ? 'btn-gold' : ''}" onclick="runAI()">${cfg.key ? '生成 AI 解读' : '配置 AI'}</button></div>
+    ${p.aiSummary ? `<div class="ai-output show">${esc(p.aiSummary)}</div>` : '<div class="ai-output" id="aiOutput"></div>'}`;
+}
+function reparseCurrent() {
+  const p = currentPolicy();
+  if (!p) { toast('请先选择一份保单', 'err'); return; }
+  if (!p.rawText) { toast('该保单没有条款原文，请先在编辑中粘贴或上传', 'err'); return; }
+  const found = extractClauses(p.rawText);
+  let n = 0; p.clauses = p.clauses || {};
+  CLAUSE_DEFS.forEach(d => { if (found[d.key]) { p.clauses[d.key] = found[d.key]; n++; } });
+  saveState(); renderClauseDetail(); renderRadar();
+  toast(`已重新识别 ${n} 项条款`, 'ok');
+}
+
+/* 图标 */
+function icon(name) {
+  const p = {
+    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/>',
+    edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    trash: '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v5M14 11v5"/>'
+  }[name] || '';
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+}
+
+/* 抽屉 */
+function setMode(mode) {
+  ui.mode = mode;
+  $$('#modeTabs .mode-tab').forEach(t => t.classList.toggle('active', t.dataset.mode === mode));
+  $$('.mode-pane').forEach(p => p.classList.toggle('active', p.id === 'pane-' + mode));
+}
+function refreshInsuredSelect(selected) {
+  const sel = $('#fInsured');
+  sel.innerHTML = state.members.map(m => `<option value="${m.id}">${esc(m.name)}（${esc(m.role || '成员')}）</option>`).join('') || '<option value="">请先添加成员</option>';
+  if (selected && state.members.some(m => m.id === selected)) sel.value = selected;
+  else if (state.profile.breadwinner && state.members.some(m => m.id === state.profile.breadwinner)) sel.value = state.profile.breadwinner;
+}
+function clauseEl(key) {
+  const map = { responsibility: 'cResponsibility', exclusion: 'cExclusion', waiting: 'cWaiting', hesitation: 'cHesitation', cashValue: 'cCashValue', deductible: 'cDeductible', renewal: 'cRenewal', other: 'cOther' };
+  return document.getElementById(map[key]);
+}
+function openPolicyDrawer(id, mode) {
+  const p = id ? state.policies.find(x => x.id === id) : null;
+  ui.editingPolicyId = p ? p.id : null;
+  ui.draftRaw = p ? (p.rawText || '') : '';
+  $('#drawerTitle').textContent = p ? '编辑保单' : '归集一份保单';
+  $('#drawerStatus').textContent = p ? '修改后请保存' : '支持 PDF / 粘贴 / 手填';
+  $('#dzFile').textContent = '';
+  refreshInsuredSelect(p ? p.insuredId : '');
+  $('#fInsurer').value = p ? p.insurer : '';
+  $('#fProduct').value = p ? p.product : '';
+  $('#fCategory').value = p ? p.category : '寿险';
+  $('#fApplicant').value = p ? (p.applicant || '') : '';
+  $('#fCoverage').value = p ? (p.coverage || '') : '';
+  $('#fPremium').value = p ? (p.premium || '') : '';
+  $('#fPayYears').value = p ? (p.payYears || '') : '';
+  $('#fPolicyYears').value = p ? (p.policyYears || '') : '';
+  $('#fStatus').value = p ? p.status : '有效';
+  $('#fBeneficiary').value = p ? (p.beneficiary || '') : '';
+  $('#pasteText').value = '';
+  CLAUSE_DEFS.forEach(d => { const el = clauseEl(d.key); if (el) el.value = p ? ((p.clauses || {})[d.key] || '') : ''; });
+  setMode(mode || 'pdf');
+  $('#overlay').classList.add('show');
+  $('#policyDrawer').classList.add('show');
+  $('#policyDrawer').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closePolicyDrawer() {
+  $('#overlay').classList.remove('show');
+  $('#policyDrawer').classList.remove('show');
+  $('#policyDrawer').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+function applyParsedText(text) {
+  const meta = detectMeta(text);
+  if (meta.insurer) $('#fInsurer').value = meta.insurer;
+  if (meta.product) $('#fProduct').value = meta.product;
+  if (meta.category) $('#fCategory').value = meta.category;
+  const found = extractClauses(text);
+  let n = 0;
+  CLAUSE_DEFS.forEach(d => { if (found[d.key]) { const el = clauseEl(d.key); if (el) el.value = found[d.key]; n++; } });
+  ui.draftRaw = text;
+  $('#drawerStatus').textContent = `已识别 ${n}/8 项条款，可继续核对`;
+  toast(`已识别 ${n} 项条款要点`, n ? 'ok' : 'err');
+}
+function parsePasted() {
+  const text = $('#pasteText').value.trim();
+  if (text.length < 20) { toast('请先粘贴至少一段条款原文', 'err'); return; }
+  applyParsedText(text);
+  $('#pasteText').value = '';
+  setMode('manual');
+}
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const exist = document.querySelector(`script[data-src="${src}"]`);
+    if (exist) {
+      if (exist.dataset.loaded === '1') return resolve();
+      exist.addEventListener('load', () => resolve());
+      exist.addEventListener('error', () => reject(new Error('脚本加载失败')));
+      return;
+    }
+    const s = document.createElement('script');
+    s.src = src; s.dataset.src = src;
+    s.onload = () => { s.dataset.loaded = '1'; resolve(); };
+    s.onerror = () => reject(new Error('脚本加载失败，请检查网络'));
+    document.head.appendChild(s);
+  });
+}
+async function extractPdfText(file) {
+  await loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');
+  const lib = window.pdfjsLib;
+  if (!lib) throw new Error('PDF 组件未就绪');
+  lib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+  const buf = await file.arrayBuffer();
+  const pdf = await lib.getDocument({
+    data: buf,
+    cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',
+    cMapPacked: true,
+    standardFontDataUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/'
+  }).promise;
+  const total = Math.min(pdf.numPages, 200);
+  let out = '';
+  for (let i = 1; i <= total; i++) {
+    const page = await pdf.getPage(i), tc = await page.getTextContent();
+    let line = '';
+    tc.items.forEach(it => {
+      const s = it.str || '';
+      line += s;
+      if (it.hasEOL) line += '\n';
+      else if (/[A-Za-z0-9)]$/.test(s)) line += ' ';
+    });
+    out += line + '\n';
+  }
+  return out;
+}
+async function handlePdf(file) {
+  if (!file) return;
+  if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') { toast('请选择 PDF 文件', 'err'); return; }
+  $('#dzFile').textContent = `正在本地解析：${file.name}`;
+  $('#drawerStatus').textContent = 'PDF 解析中…';
+  try {
+    const text = await extractPdfText(file);
+    if (!text.trim()) throw new Error('未提取到文字，可能是扫描件');
+    applyParsedText(text);
+    $('#dzFile').textContent = `已解析：${file.name}（${text.length} 字）`;
+  } catch (e) {
+    console.error(e);
+    $('#dzFile').textContent = '解析失败：' + e.message;
+    $('#drawerStatus').textContent = '解析失败，可改用粘贴或手填';
+    toast('PDF 解析失败，可改用粘贴或手填', 'err');
+  }
+}
+function savePolicy() {
+  const insurer = $('#fInsurer').value.trim(), product = $('#fProduct').value.trim();
+  if (!insurer || !product) { toast('请至少填写「保险公司」和「产品名称」', 'err'); return; }
+  if (!state.members.length) {
+    const m = { id: uid(), name: '本人', role: '本人', relation: '本人', age: '', breadwinner: true };
+    state.members.push(m); state.profile.breadwinner = m.id;
+  }
+  const clauses = {};
+  CLAUSE_DEFS.forEach(d => { const el = clauseEl(d.key); clauses[d.key] = el ? el.value.trim() : ''; });
+  const payload = {
+    insurer, product,
+    category: $('#fCategory').value,
+    insuredId: $('#fInsured').value || state.members[0].id,
+    applicant: $('#fApplicant').value.trim(),
+    coverage: Number($('#fCoverage').value) || 0,
+    premium: Number($('#fPremium').value) || 0,
+    payYears: $('#fPayYears').value.trim(),
+    policyYears: $('#fPolicyYears').value.trim(),
+    status: $('#fStatus').value,
+    beneficiary: $('#fBeneficiary').value.trim(),
+    clauses, rawText: ui.draftRaw || ''
+  };
+  let saved;
+  if (ui.editingPolicyId) {
+    saved = state.policies.find(p => p.id === ui.editingPolicyId);
+    if (saved) Object.assign(saved, payload);
+    state.activePolicyId = ui.editingPolicyId;
+  } else {
+    saved = Object.assign({ id: uid(), source: ui.mode, aiSummary: '', verified: { status: true, premium: false, beneficiary: false, contact: false } }, payload);
+    state.policies.push(saved);
+    state.activePolicyId = saved.id;
+  }
+  state.demo = false;
+  saveState(); renderAll(); closePolicyDrawer(); go('clauses');
+  toast('保单已保存，正在研读条款', 'ok');
+}
+function removePolicy(id) {
+  const p = state.policies.find(x => x.id === id);
+  if (!p) return;
+  if (!confirm(`确定删除「${p.product}」？删除后不可恢复。`)) return;
+  state.policies = state.policies.filter(x => x.id !== id);
+  if (state.activePolicyId === id) state.activePolicyId = state.policies[0] ? state.policies[0].id : null;
+  saveState(); renderAll();
+  toast('已删除保单', 'ok');
+}
+
+/* 成员 */
+function openMemberModal(id) {
+  const m = id ? state.members.find(x => x.id === id) : null;
+  ui.editingMemberId = m ? m.id : null;
+  $('#memberModalTitle').textContent = m ? '编辑家庭成员' : '添加家庭成员';
+  $('#memberSaveBtn').textContent = m ? '保存修改' : '添加成员';
+  $('#memberDeleteBtn').style.display = m ? '' : 'none';
+  $('#mName').value = m ? m.name : '';
+  $('#mAge').value = m ? m.age : '';
+  $('#mRole').value = m ? (m.role || '其他') : '父亲';
+  $('#mRelation').value = m ? (m.relation || '本人') : '本人';
+  $('#mBreadwinner').checked = m ? !!m.breadwinner : !state.members.length;
+  $('#memberModal').classList.add('show');
+  setTimeout(() => $('#mName').focus(), 60);
+}
+function closeMemberModal() { $('#memberModal').classList.remove('show'); ui.editingMemberId = null; }
+function saveMember() {
+  const name = $('#mName').value.trim();
+  if (!name) { toast('请填写成员姓名', 'err'); return; }
+  const data = { name, age: Number($('#mAge').value) || '', role: $('#mRole').value, relation: $('#mRelation').value, breadwinner: $('#mBreadwinner').checked };
+  const isEdit = !!ui.editingMemberId;
+  let m;
+  if (isEdit) {
+    m = state.members.find(x => x.id === ui.editingMemberId);
+    if (m) Object.assign(m, data);
+  } else {
+    m = Object.assign({ id: uid() }, data);
+    state.members.push(m);
+    if (!state.profile.name) state.profile.name = '我的家庭';
+  }
+  if (data.breadwinner) { state.members.forEach(x => x.breadwinner = (x.id === m.id)); state.profile.breadwinner = m.id; }
+  else if (state.profile.breadwinner === m.id) state.profile.breadwinner = '';
+  saveState(); closeMemberModal(); renderAll();
+  toast(isEdit ? '成员信息已更新' : '已添加成员：' + name, 'ok');
+}
+function deleteMember() {
+  const m = state.members.find(x => x.id === ui.editingMemberId);
+  if (!m) return;
+  const used = state.policies.filter(p => p.insuredId === m.id);
+  const tip = used.length ? `「${m.name}」名下有 ${used.length} 份保单，删除后这些保单的被保人会变为「未指定」。确定删除？` : `确定删除成员「${m.name}」？`;
+  if (!confirm(tip)) return;
+  used.forEach(p => p.insuredId = '');
+  state.members = state.members.filter(x => x.id !== m.id);
+  if (state.profile.breadwinner === m.id) state.profile.breadwinner = '';
+  saveState(); closeMemberModal(); renderAll();
+  toast('已删除成员：' + m.name, 'ok');
+}
+
+/* 示例数据 */
+function loadDemo() {
+  if (state.policies.length && !confirm('载入示例会覆盖当前数据，确定继续？')) return;
+  const m1 = { id: 'm1', name: '张伟', age: 38, role: '父亲', relation: '本人', breadwinner: true };
+  const m2 = { id: 'm2', name: '李娜', age: 36, role: '母亲', relation: '配偶', breadwinner: false };
+  const m3 = { id: 'm3', name: '张小明', age: 8, role: '儿子', relation: '子女', breadwinner: false };
+  const m4 = { id: 'm4', name: '张小雨', age: 5, role: '女儿', relation: '子女', breadwinner: false };
+  state.members = [m1, m2, m3, m4];
+  state.profile = { name: '张家', income: 45, expense: 24, debt: 180, breadwinner: 'm1' };
+  const base = { verified: { status: true, premium: true, beneficiary: false, contact: false }, aiSummary: '', rawText: '' };
+  state.policies = [
+    Object.assign({}, base, {
+      id: 'p1', insurer: '平安人寿', product: '平安福 2025', category: '寿险', insuredId: 'm1', applicant: '张伟', coverage: 200, premium: 19800, payYears: '20 年', policyYears: '终身', status: '有效', beneficiary: '法定',
+      clauses: {
+        responsibility: '被保险人于第 20 个保单年度前身故，按基本保额给付身故保险金；经医院确诊初次发生合同约定的重大疾病，按基本保额的 100% 给付重大疾病保险金。',
+        exclusion: '因下列情形之一导致被保险人身故或重大疾病的，我们不承担给付保险金的责任：投保人故意杀害、故意伤害；被保险人故意犯罪；自合同成立之日起二年内自杀；酒后驾驶、无合法有效驾驶证驾驶。',
+        waiting: '等待期为 90 天。',
+        hesitation: '自您签收保险合同之日起 20 日内为犹豫期。',
+        cashValue: '第 10 个保单年度末现金价值约为已交保费的 68%。',
+        deductible: '',
+        renewal: '本产品为长期险，保障期间终身，无需续保。',
+        other: '投保人应如实告知被保险人健康状况；身故保险金受益人默认为法定继承人。'
+      }
+    }),
+    Object.assign({}, base, {
+      id: 'p2', insurer: '中国人寿', product: '国寿福终身重疾险', category: '重疾', insuredId: 'm2', applicant: '李娜', coverage: 80, premium: 9600, payYears: '20 年', policyYears: '终身', status: '有效', beneficiary: '法定',
+      clauses: {
+        responsibility: '确诊合同约定的 120 种重大疾病，按基本保额给付重大疾病保险金；确诊 20 种中症按基本保额的 50% 给付；确诊 40 种轻症按基本保额的 20% 给付。',
+        exclusion: '自本合同成立或复效之日起 180 天内因疾病导致重大疾病的，我们不承担给付责任；故意行为、吸毒、酒驾、战争等情形不承担给付责任。',
+        waiting: '重疾等待期 180 天，意外伤害无等待期。',
+        hesitation: '犹豫期 15 日。',
+        cashValue: '现金价值表载明于合同附件，前期退保损失较大。',
+        deductible: '',
+        renewal: '终身保障，无需续保。',
+        other: '轻症赔付后不影响重疾保额；具体病种定义以条款为准。'
+      }
+    }),
+    Object.assign({}, base, {
+      id: 'p3', insurer: '泰康在线', product: '医享无忧百万医疗险', category: '医疗', insuredId: 'm3', applicant: '李娜', coverage: 200, premium: 880, payYears: '1 年', policyYears: '1 年', status: '有效', beneficiary: '法定',
+      clauses: {
+        responsibility: '一般医疗保险金 200 万元，重大疾病医疗保险金 400 万元；住院医疗费用经社保结算后按 100% 赔付，未经社保结算按 60% 赔付。',
+        exclusion: '既往症、整形手术、生育、牙科治疗、康复治疗等不属于保障范围；故意行为导致的医疗费用不予赔付。',
+        waiting: '首次投保等待期 30 天，续保无等待期。',
+        hesitation: '犹豫期 15 日。',
+        cashValue: '本产品为一年期医疗险，无现金价值。',
+        deductible: '年度免赔额 1 万元，社保个人账户支付部分不计入免赔额。',
+        renewal: '本产品不保证续保，保险期间届满需重新申请，停售则无法续保。',
+        other: '就诊需在二级及以上公立医院普通部；需先经社保结算。'
+      }
+    }),
+    Object.assign({}, base, {
+      id: 'p4', insurer: '太平洋保险', product: '心安综合意外险', category: '意外', insuredId: 'm1', applicant: '张伟', coverage: 100, premium: 260, payYears: '1 年', policyYears: '1 年', status: '有效', beneficiary: '法定',
+      clauses: {
+        responsibility: '意外身故 / 伤残最高给付 100 万元；意外医疗 5 万元，0 免赔、100% 赔付；意外住院津贴 150 元 / 天。',
+        exclusion: '疾病、猝死、高风险运动、酒后驾驶、无证驾驶等不属于意外保障范围。',
+        waiting: '本产品无等待期，保单生效后即生效。',
+        hesitation: '犹豫期 15 日。',
+        cashValue: '一年期产品，无现金价值。',
+        deductible: '意外医疗 0 免赔。',
+        renewal: '一年期产品，到期需重新投保。',
+        other: '职业类别限 1–3 类；猝死不属于意外。'
+      }
+    }),
+    Object.assign({}, base, {
+      id: 'p5', insurer: '新华保险', product: '少儿教育金保险', category: '教育', insuredId: 'm4', applicant: '张伟', coverage: 40, premium: 4200, payYears: '10 年', policyYears: '至 25 岁', status: '有效', beneficiary: '张小雨',
+      clauses: {
+        responsibility: '被保险人生存至 18、19、20、21 周岁保单周年日，分别按基本保额的 25% 给付大学教育金；25 周岁给付满期保险金。',
+        exclusion: '投保人故意行为、被保险人自杀或故意犯罪导致身故的，不承担给付责任。',
+        waiting: '本产品无疾病等待期。',
+        hesitation: '犹豫期 15 日。',
+        cashValue: '现金价值表见合同附件，前 5 年退保损失较大。',
+        deductible: '',
+        renewal: '长期险，按约定缴费，无需续保。',
+        other: '教育金领取时间固定，提前退保只能领取现金价值。'
+      }
+    }),
+    Object.assign({}, base, {
+      id: 'p6', insurer: '太平养老', product: '福享一生养老年金', category: '养老', insuredId: 'm1', applicant: '张伟', coverage: 50, premium: 15000, payYears: '10 年', policyYears: '终身', status: '待确认', beneficiary: '法定',
+      verified: { status: false, premium: false, beneficiary: false, contact: false },
+      clauses: {
+        responsibility: '自 60 周岁起，每年按基本保额的 5% 给付养老年金，直至终身；身故给付已交保费与现金价值较大者。',
+        exclusion: '投保人故意行为、被保险人故意犯罪、战争及核爆炸等情形不承担给付责任。',
+        waiting: '本产品无等待期。',
+        hesitation: '犹豫期 15 日。',
+        cashValue: '第 10 个保单年度末现金价值约为已交保费的 82%。',
+        deductible: '',
+        renewal: '长期险，无需续保。',
+        other: '养老年金领取年龄可约定为 60 / 65 / 70 周岁；开始领取后现金价值逐年下降。'
+      }
+    })
+  ];
+  state.demo = true; state.activePolicyId = 'p1';
+  saveState(); renderAll(); go('collect');
+  toast('示例数据已载入，可自由修改或清空', 'ok');
+}
+
+/* 报表结论 */
+function buildFindings(scores) {
+  const f = [];
+  scores.dims.forEach(d => {
+    if (d.score < 40) f.push({ level: 'red', text: `<b>${d.key}</b>保障约 ${Math.round(d.value)} 万，参考值 ${Math.round(d.need)} 万，缺口约 ${Math.round(d.gap)} 万。` });
+    else if (d.score < 75) f.push({ level: 'amber', text: `<b>${d.key}</b>保障约 ${Math.round(d.value)} 万，参考值 ${Math.round(d.need)} 万，缺口约 ${Math.round(d.gap)} 万。` });
+  });
+  const pending = state.policies.filter(p => p.status === '待确认');
+  if (pending.length) f.push({ level: 'amber', text: `<b>${pending.length}</b> 份保单状态待确认（${pending.map(p => esc(p.product)).join('、')}），需尽快核实。` });
+  const inc = Number(state.profile.income) || 0;
+  const premium = activePolicies().reduce((a, p) => a + (Number(p.premium) || 0), 0);
+  if (inc && premium / (inc * 10000) > .15) f.push({ level: 'amber', text: `年缴保费占家庭年收入 <b>${Math.round(premium / (inc * 10000) * 100)}%</b>，高于常见自检线 15%。` });
+  if (!f.length) f.push({ level: 'green', text: '六项保障维度均达到参考线，保单状态正常；建议保持每年一次保单检视。' });
+  return f.slice(0, 5);
+}
+function buildActions(scores) {
+  const acts = [], add = (pri, text) => acts.push({ pri, text });
+  scores.dims.forEach(d => {
+    if (d.score >= 70) return;
+    const gap = Math.round(d.gap);
+    const map = {
+      '寿险': `为经济支柱补齐定期寿险，保额覆盖 3–5 年刚性支出与负债，当前缺口约 ${gap} 万元。`,
+      '重疾': `重疾保额补至 3 倍年收入，当前缺口约 ${gap} 万元，优先给主要收入者配置。`,
+      '医疗': `补充百万医疗险，优先选择保证续保 6 年以上的产品，当前缺口约 ${gap} 万元。`,
+      '意外': `补齐综合意外险，意外医疗尽量选 0 免赔、100% 赔付，当前缺口约 ${gap} 万元。`,
+      '教育': `教育金缺口约 ${gap} 万元，可用教育年金或专款专用账户补足。`,
+      '养老': `养老储备不足约 ${gap} 万元，可考虑长期年金或增额终身寿，尽早开始。`
+    };
+    add(d.score < 40 ? 'p1' : 'p2', map[d.key] || `${d.key} 保障不足。`);
+  });
+  const pending = state.policies.filter(p => p.status === '待确认');
+  if (pending.length) add('p1', `核实待确认保单：${pending.map(p => p.product).join('、')}，避免「以为在保、实际已停」。`);
+  const risky = [];
+  state.policies.forEach(p => clauseFindings(p).forEach(x => { if (x.level !== 'green') risky.push({ p, x }); }));
+  risky.slice(0, 3).forEach(r => add(r.x.level === 'red' ? 'p1' : 'p2', `${r.p.product}：${r.x.text}，建议对照条款确认。`));
+  if (!acts.length) add('p3', '当前保障结构较完整，建议每年检视一次，并在收入、负债或家庭成员变化时重新评估。');
+  const order = { p1: 0, p2: 1, p3: 2 };
+  acts.sort((a, b) => order[a.pri] - order[b.pri]);
+  return acts.slice(0, 6);
+}
+function reportClauseItems() {
+  const items = [];
+  state.policies.forEach(p => CLAUSE_DEFS.forEach(d => {
+    const st = clauseState(p, d.key);
+    if (st !== 'empty') items.push({ p, d, st, note: clauseNote(p, d.key) });
+  }));
+  const w = { red: 0, amber: 1, green: 2 };
+  items.sort((a, b) => w[a.st] - w[b.st]);
+  return items.slice(0, 12);
+}
+function dotColor(st) { return st === 'red' ? '#A63A2B' : st === 'amber' ? '#A96A1F' : st === 'green' ? '#2C6E4F' : '#B4AD9E'; }
+
+function renderReport() {
+  const sheet = $('#reportSheet'), now = new Date();
+  const family = (state.profile.name || '我的家庭').trim();
+  const scores = computeScores(), findings = buildFindings(scores), actions = buildActions(scores);
+  const premium = activePolicies().reduce((a, p) => a + (Number(p.premium) || 0), 0);
+  const coverage = activePolicies().reduce((a, p) => a + (Number(p.coverage) || 0), 0);
+  const head = `<div class="rs-head"><div class="rs-brand">保研室<small>FAMILY POLICY REVIEW</small></div><div class="rs-date">${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}</div></div>
+    <div class="rs-cover"><div class="rc-eyebrow">FAMILY PROTECTION REVIEW</div><h1>家庭保障研读报告</h1><div class="rc-sub">${now.getFullYear()} 年度 · ${esc(family)} · ${state.policies.length} 份保单</div><div class="rc-rule"></div></div>`;
+  if (!state.policies.length) {
+    sheet.innerHTML = head + `<div class="empty" style="padding:60px 10px"><div class="empty-mark">待归集</div><div class="empty-title">还没有可生成报表的保单</div><p class="empty-desc" style="max-width:460px">回到「归集保单」添加至少一份保单，报表会自动生成风险画像、保单清单、条款结论和行动建议。</p><button class="btn no-print" onclick="go('collect')">去归集保单</button></div>`;
+    return;
+  }
+  const clauseItems = reportClauseItems();
+  sheet.innerHTML = head + `
+    <div class="rs-section"><h2><span class="no">01</span>家庭风险画像</h2>
+      <div class="rs-hero"><div>${radarSVG()}</div><div class="rs-findings">${findings.map(f => `<div class="finding ${f.level}"><span class="f-dot"></span><span>${f.text}</span></div>`).join('')}</div></div></div>
+    <div class="rs-section"><h2><span class="no">02</span>现有保单清单</h2>
+      <div class="rs-table-wrap"><table class="rs-table"><thead><tr><th>保险公司</th><th>产品</th><th>被保人</th><th>险种</th><th>保额</th><th>年缴保费</th><th>状态</th></tr></thead><tbody>
+        ${state.policies.map(p => `<tr><td>${esc(p.insurer)}</td><td>${esc(p.product)}</td><td>${esc(memberName(p.insuredId))}</td><td>${esc(p.category)}</td><td class="num">${p.coverage ? p.coverage + ' 万' : '—'}</td><td class="num">${p.premium ? money(p.premium) + ' 元' : '—'}</td><td>${esc(p.status)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <div class="rs-footer"><span>合计年缴保费 ${money(premium)} 元</span><span>合计保额 ${Math.round(coverage)} 万元</span></div></div>
+    <div class="rs-section"><h2><span class="no">03</span>条款研读结论</h2>
+      ${clauseItems.length ? `<div class="rs-clause-list">${clauseItems.map(it => `<div class="rs-clause"><span class="rs-dot" style="background:${dotColor(it.st)}"></span><span><b>${esc(it.p.product)} · ${esc(it.d.label)}</b>：${esc(trimText(it.note, 52))}</span></div>`).join('')}</div>` : '<p class="field-hint">尚未录入条款要点，建议回到「研读条款」补充关键原文。</p>'}</div>
+    <div class="rs-section"><h2><span class="no">04</span>行动建议</h2>
+      <ol class="rs-actions">${actions.map(a => `<li><span class="pri ${a.pri}">${a.pri === 'p1' ? '最高优先' : a.pri === 'p2' ? '次优先' : '一般优先'}</span><span>${esc(a.text)}</span></li>`).join('')}</ol></div>
+    <div class="rs-disclaimer"><span>免责声明：本报告基于你录入的保单信息与公开自检口径生成，仅供家庭保障梳理与自检参考，不构成投保、核保、理赔或法律意见；一切保障责任、免责情形与给付条件均以保险合同条款原文及保险公司解释为准。</span><span style="white-space:nowrap">保研室 · 仅供家庭自检</span></div>`;
+}
+
+/* 长文档速查 */
+function hlSegment(seg, q) {
+  if (!q) return esc(seg);
+  const i = seg.toLowerCase().indexOf(q.toLowerCase());
+  if (i < 0) return esc(seg);
+  return esc(seg.slice(0, i)) + '<mark>' + esc(seg.slice(i, i + q.length)) + '</mark>' + esc(seg.slice(i + q.length));
+}
+function highlightAll(raw, q) {
+  if (!q) return esc(raw);
+  const lower = raw.toLowerCase(), ql = q.toLowerCase();
+  let out = '', i = 0, idx;
+  while ((idx = lower.indexOf(ql, i)) >= 0) {
+    out += esc(raw.slice(i, idx)) + '<mark>' + esc(raw.slice(idx, idx + q.length)) + '</mark>';
+    i = idx + q.length;
+  }
+  return out + esc(raw.slice(i));
+}
+function runDocSearch() {
+  const q = ($('#docSearch').value || '').trim();
+  const box = $('#docSearchResults');
+  if (!q) { box.innerHTML = ''; return; }
+  if (!state.policies.length) { box.innerHTML = '<p class="hit-empty">还没有保单可搜索，请先归集保单。</p>'; return; }
+  const res = [];
+  state.policies.forEach(p => {
+    const fields = [{ name: '条款全文', key: '__raw', text: p.rawText || '' }].concat(
+      CLAUSE_DEFS.map(d => ({ name: d.label, key: d.key, text: (p.clauses || {})[d.key] || '' }))
+    );
+    fields.forEach(f => {
+      if (!f.text) return;
+      const idx = f.text.toLowerCase().indexOf(q.toLowerCase());
+      if (idx < 0) return;
+      const start = Math.max(0, idx - 30), end = Math.min(f.text.length, idx + q.length + 50);
+      const seg = (start > 0 ? '…' : '') + f.text.slice(start, end).replace(/\s+/g, ' ') + (end < f.text.length ? '…' : '');
+      res.push({ p, f, seg });
+    });
+  });
+  if (!res.length) { box.innerHTML = `<p class="hit-empty">没有找到「${esc(q)}」。试试更短的关键词，比如「免赔」「续保」「告知」。</p>`; return; }
+  box.innerHTML = `<p class="hit-empty">共 ${res.length} 处匹配，点击定位到对应保单：</p>` + res.slice(0, 40).map(r => `
+    <button class="hit" onclick="jumpToHit('${r.p.id}','${r.f.key}')">
+      <div class="hit-top"><span class="hit-prod">${esc(r.p.product)}</span><span class="hit-field">${esc(r.f.name)}</span><span class="hit-field" style="color:var(--muted);background:var(--paper-2)">${esc(memberName(r.p.insuredId))}</span></div>
+      <div class="hit-snip">${hlSegment(r.seg, q)}</div>
+    </button>`).join('');
+}
+function jumpToHit(pid, key) {
+  const q = ($('#docSearch').value || '').trim();
+  if (key === '__raw') {
+    openFullText(pid);
+    if (q) { $('#ftSearch').value = q; renderFullText(); const m = $('#ftBody mark'); if (m) m.scrollIntoView({ block: 'center' }); }
+    return;
+  }
+  state.activePolicyId = pid;
+  renderPicker(); renderClauseDetail();
+  const el = document.getElementById(`cc-${pid}-${key}`);
+  if (el) {
+    el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    el.classList.remove('cc-flash'); void el.offsetWidth; el.classList.add('cc-flash');
+  }
+}
+function openFullText(id) {
+  const p = id ? state.policies.find(x => x.id === id) : currentPolicy();
+  if (!p) { toast('请先选择一份保单', 'err'); return; }
+  ui.ftPolicyId = p.id;
+  ui.ftQuery = '';
+  $('#ftTitle').textContent = p.product + ' · 条款全文';
+  const raw = p.rawText || CLAUSE_DEFS.map(d => `${d.label}：${(p.clauses || {})[d.key] || '（未填写）'}`).join('\n\n');
+  ui.ftRaw = raw;
+  $('#ftSearch').value = '';
+  const heads = Array.from(new Set((raw.match(/第[一二三四五六七八九十百零〇\d]+[条章节][^\n，。；]{0,16}/g) || []).map(s => s.trim()))).slice(0, 30);
+  $('#ftToc').innerHTML = heads.length
+    ? heads.map(h => `<button class="ft-chip" data-h="${esc(h)}" onclick="ftJump(this.dataset.h)">${esc(h)}</button>`).join('')
+    : '';
+  renderFullText();
+  $('#fullTextModal').classList.add('show');
+}
+function closeFullText() { $('#fullTextModal').classList.remove('show'); }
+function renderFullText() {
+  const raw = ui.ftRaw || '', q = ($('#ftSearch').value || '').trim();
+  $('#ftBody').innerHTML = raw ? highlightAll(raw, q) : '<span class="field-hint">这份保单还没有可查看的原文。可在「编辑保单」里上传 PDF、拍照识别或粘贴条款。</span>';
+  $('#ftBody').scrollTop = 0;
+  const n = q ? (raw.toLowerCase().split(q.toLowerCase()).length - 1) : 0;
+  $('#ftCount').textContent = q ? `${n} 处` : '';
+  if (q !== ui.ftQuery) { ui.ftQuery = q; ui.ftIndex = -1; }
+}
+function ftJump(h) { $('#ftSearch').value = h; renderFullText(); ftNext(); }
+function ftNext() {
+  const marks = $$('#ftBody mark');
+  if (!marks.length) return;
+  ui.ftIndex = (ui.ftIndex + 1) % marks.length;
+  marks[ui.ftIndex].scrollIntoView({ block: 'center' });
+}
+function pickOcr() { const el = $('#ocrInput'); if (el) el.click(); }
+async function handleOcrFiles(files) {
+  if (!files || !files.length) return;
+  const hint = $('#ocrHint');
+  hint.textContent = '正在加载 OCR 组件…';
+  try {
+    await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+    if (!window.Tesseract) throw new Error('OCR 组件未就绪');
+    const worker = await Tesseract.createWorker('chi_sim', 1, {
+      workerPath: 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js',
+      corePath: 'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.0',
+      langPath: 'https://tessdata.projectnaptha.com/4.0.0',
+      logger: m => { if (m.status === 'recognizing text') hint.textContent = `识别中… ${Math.round((m.progress || 0) * 100)}%`; }
+    });
+    let all = '';
+    for (let i = 0; i < files.length; i++) {
+      hint.textContent = `识别第 ${i + 1}/${files.length} 页…`;
+      const { data } = await worker.recognize(files[i]);
+      all += (data.text || '') + '\n';
+    }
+    await worker.terminate();
+    if (!all.trim()) throw new Error('未识别到文字');
+    applyParsedText(all);
+    hint.textContent = `已识别 ${files.length} 页，共 ${all.length} 字`;
+    toast('OCR 识别完成', 'ok');
+  } catch (e) {
+    console.error(e);
+    hint.textContent = 'OCR 失败：可先用「扫描全能王」等 App 识别后粘贴文字';
+    toast('OCR 识别失败，可粘贴识别后的文字', 'err');
+  }
+}
+
+/* 导出 */
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 400);
+}
+function safeName(s) { return String(s || '家庭').replace(/[\\/:*?"<>|]/g, ''); }
+function exportStandalone() {
+  if (!state.policies.length) { toast('还没有可导出的报表', 'err'); return; }
+  const css = document.querySelector('style').textContent, sheet = $('#reportSheet').outerHTML;
+  const title = `家庭保障研读报告-${safeName(state.profile.name)}`;
+  const html = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>${esc(title)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>${css}</style><style>body{background:#EFEBE1;padding:40px 16px}.report-sheet{margin:0 auto}@media print{body{padding:0;background:#fff}.report-sheet{box-shadow:none}}</style></head><body>${sheet}</body></html>`;
+  downloadBlob(new Blob([html], { type: 'text/html;charset=utf-8' }), title + '.html');
+  toast('独立 HTML 报告已导出', 'ok');
+}
+async function exportLongImage() {
+  if (!state.policies.length) { toast('还没有可导出的报表', 'err'); return; }
+  const btn = $('#longImgBtn');
+  if (ui.busy) return;
+  ui.busy = true;
+  const old = btn.textContent;
+  btn.disabled = true; btn.textContent = '生成中…';
+  try {
+    await loadScript('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js');
+    if (!window.html2canvas) throw new Error('导出组件未就绪');
+    const canvas = await window.html2canvas($('#reportSheet'), { scale: 2, backgroundColor: '#FFFEFB', useCORS: true, logging: false });
+    canvas.toBlob(blob => {
+      if (!blob) { toast('长图生成失败，建议用打印 / 存 PDF', 'err'); return; }
+      downloadBlob(blob, `家庭保障研读报告-${safeName(state.profile.name)}.png`);
+      toast('长图已生成', 'ok');
+    }, 'image/png');
+  } catch (e) {
+    console.error(e);
+    toast('长图生成失败，建议用「打印 / 存为 PDF」', 'err');
+  } finally {
+    ui.busy = false; btn.disabled = false; btn.textContent = old;
+  }
+}
+
+/* AI */
+function openAiModal() {
+  const cfg = getAiConfig();
+  $('#aiEndpoint').value = cfg.endpoint || 'https://api.openai.com/v1';
+  $('#aiModel').value = cfg.model || 'gpt-4o-mini';
+  $('#aiKey').value = cfg.key || '';
+  $('#aiModal').classList.add('show');
+}
+function closeAiModal() { $('#aiModal').classList.remove('show'); }
+function saveAiConfig() {
+  const cfg = { endpoint: $('#aiEndpoint').value.trim() || 'https://api.openai.com/v1', model: $('#aiModel').value.trim() || 'gpt-4o-mini', key: $('#aiKey').value.trim() };
+  localStorage.setItem(AI_KEY, JSON.stringify(cfg));
+  closeAiModal(); renderClauseDetail();
+  toast(cfg.key ? 'AI 配置已保存' : '已保存，但未填写 Key', cfg.key ? 'ok' : 'err');
+}
+function clearAiConfig() { localStorage.removeItem(AI_KEY); $('#aiKey').value = ''; toast('已清除 AI 配置', 'ok'); }
+async function runAI() {
+  const p = currentPolicy();
+  if (!p) { toast('请先选择一份保单', 'err'); return; }
+  const cfg = getAiConfig();
+  if (!cfg.key) { openAiModal(); toast('请先配置 AI 接口与 Key', 'err'); return; }
+  const out = $('#aiOutput');
+  if (out) { out.classList.add('show'); out.textContent = 'AI 正在研读条款，请稍候…'; }
+  try {
+    const text = p.rawText ? p.rawText.slice(0, 7000) : CLAUSE_DEFS.map(d => `${d.label}：${((p.clauses || {})[d.key] || '未填写')}`).join('\n');
+    const prompt = `请以严谨的保险条款解读助手身份，用中文普通话解读以下保单条款。要求：\n1. 先用一句话概括这份保单保什么；\n2. 分四块说明：「保什么」「不保什么」「关键时间节点」「最容易被忽略的点」；\n3. 最多 350 字，不要编造条款中没有的内容，不确定就写「条款未明确」；\n4. 结尾提示「以条款原文为准」。\n\n产品：${p.product}\n险种：${p.category}\n保额：${p.coverage || '未填写'} 万元\n年缴保费：${p.premium || '未填写'} 元\n\n条款内容：\n${text}`;
+    const res = await fetch(cfg.endpoint.replace(/\/+$/, '') + '/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + cfg.key },
+      body: JSON.stringify({ model: cfg.model, temperature: 0.3, messages: [
+        { role: 'system', content: '你是一名严谨、克制的保险条款解读助手，只依据用户提供的条款内容作答，不做销售推荐。' },
+        { role: 'user', content: prompt }
+      ] })
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if (!content) throw new Error('返回内容为空');
+    p.aiSummary = content;
+    saveState(); renderClauseDetail();
+    const box = $('#aiOutput');
+    if (box) { box.classList.add('show'); box.textContent = content; }
+    toast('AI 解读已生成', 'ok');
+  } catch (e) {
+    console.error(e);
+    const box = $('#aiOutput');
+    if (box) box.textContent = 'AI 解读失败：' + e.message + '。你仍可使用上方的规则库结果。';
+    toast('AI 解读失败，请检查接口配置', 'err');
+  }
+}
+
+/* 汇总 */
+function renderAll() {
+  updateHero(); renderStats(); renderMembers(); renderPolicyTable(); renderRadar();
+  renderProfile(); renderVerify(); renderPicker(); renderClauseDetail(); renderReport();
+}
+function renameFamily() {
+  const name = prompt('给这个家庭起个名字（如：张家）', state.profile.name || '我的家庭');
+  if (name === null) return;
+  state.profile.name = name.trim();
+  saveState(); updateHero(); renderClauseDetail(); renderReport();
+}
+function init() {
+  loadState();
+  $$('#stepsNav .step').forEach(b => b.addEventListener('click', () => go(b.dataset.view)));
+  $('#aiSettingsBtn').addEventListener('click', openAiModal);
+  $('#printBtn').addEventListener('click', () => { go('report'); setTimeout(() => window.print(), 420); });
+  $$('#modeTabs .mode-tab').forEach(t => t.addEventListener('click', () => setMode(t.dataset.mode)));
+  const dz = $('#dropzone');
+  dz.addEventListener('click', () => $('#pdfInput').click());
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+  dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag'); handlePdf(e.dataTransfer.files && e.dataTransfer.files[0]); });
+  $('#pdfInput').addEventListener('change', e => { handlePdf(e.target.files && e.target.files[0]); e.target.value = ''; });
+  $('#ocrInput').addEventListener('change', e => { handleOcrFiles(e.target.files); e.target.value = ''; });
+  $('#memberModal').addEventListener('click', e => { if (e.target.id === 'memberModal') closeMemberModal(); });
+  $('#aiModal').addEventListener('click', e => { if (e.target.id === 'aiModal') closeAiModal(); });
+  $('#fullTextModal').addEventListener('click', e => { if (e.target.id === 'fullTextModal') closeFullText(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closePolicyDrawer(); closeMemberModal(); closeAiModal(); closeFullText(); } });
+  const hero = $('#heroTitle');
+  hero.title = '点击修改家庭名称';
+  hero.addEventListener('click', renameFamily);
+  renderAll();
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
