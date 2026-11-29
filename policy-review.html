@@ -287,6 +287,46 @@ textarea{resize:vertical;line-height:1.7;min-height:96px}
 .toast{background:var(--ink);color:#F6F2E7;font-size:13px;padding:10px 18px;border-radius:8px;box-shadow:var(--shadow-md);opacity:0;transform:translateY(10px);transition:all .3s;max-width:80vw}
 .toast.show{opacity:1;transform:none}
 .toast.err{background:var(--red)}.toast.ok{background:var(--green)}
+/* 体检结论 */
+.conclusion{margin-bottom:26px}
+.conclusion-flex{display:flex;align-items:center;gap:22px}
+.conclusion-score{display:flex;align-items:center;gap:16px;flex-shrink:0;padding-right:22px;border-right:1px solid var(--line)}
+.conclusion-ring{width:72px;height:72px}
+.conclusion-ring .num{font-size:22px}
+.conclusion-score-meta{display:flex;flex-direction:column;gap:3px}
+.conclusion-score-label{font-size:11.5px;color:var(--muted);letter-spacing:.1em}
+.conclusion-score-text{font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.04em}
+.conclusion-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.conclusion-line{font-size:14px;color:var(--text-2);line-height:1.7}
+.conclusion-line b{color:var(--ink);font-family:var(--serif)}
+.conclusion-sub{font-size:12.5px;color:var(--muted);line-height:1.7}
+.conclusion-sub b{color:var(--amber)}
+.conclusion-cta{flex-shrink:0}
+.conclusion-empty{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.conclusion-empty p{font-size:13.5px;color:var(--text-2);line-height:1.8;max-width:660px}
+/* 清单分段切换 */
+.seg-toggle{display:flex;gap:2px;padding:3px;background:var(--paper-2);border:1px solid var(--line);border-radius:8px}
+.seg-toggle button{height:26px;padding:0 11px;border-radius:6px;font-size:12px;color:var(--text-2);letter-spacing:.02em;white-space:nowrap;transition:all .18s var(--ease)}
+.seg-toggle button:hover{color:var(--ink)}
+.seg-toggle button.active{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:var(--shadow-sm)}
+/* 按成员分组 */
+.member-group+.member-group{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.group-head{display:flex;align-items:baseline;gap:10px;padding:2px 2px 10px;flex-wrap:wrap}
+.group-head .gh-name{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--ink)}
+.group-head .gh-meta{font-size:11.5px;color:var(--muted)}
+.group-empty{font-size:12.5px;color:var(--muted);padding:9px 12px;background:var(--paper);border:1px dashed var(--line);border-radius:8px}
+/* 家庭保单地图 */
+.map-table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.map-table thead th{font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:.1em;padding:10px 12px;border-bottom:1px solid var(--line-strong);background:var(--paper);text-align:center;white-space:nowrap}
+.map-table tbody td,.map-table tfoot td{padding:12px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.map-table tbody tr{transition:background .18s}
+.map-table tbody tr:hover{background:var(--paper)}
+.map-table tbody tr:last-child td{border-bottom:none}
+.map-table tfoot td{border-top:1px solid var(--line-strong);border-bottom:none;background:var(--paper)}
+.map-table .map-name{text-align:left;white-space:nowrap}
+.map-name b{font-size:13px;font-weight:600;color:var(--ink)}
+.map-name span{font-size:11.5px;color:var(--muted);margin-left:7px}
+.map-cell{font-family:var(--serif);font-weight:600;color:var(--green);white-space:nowrap}
 /* 响应式 */
 @media (max-width:1240px){
   .workbench{grid-template-columns:220px minmax(0,1fr)}
@@ -422,6 +462,13 @@ mark{background:#F6E3A8;color:#5A4416;border-radius:2px;padding:0 1px}
   .steps{scrollbar-width:none}
   .steps::-webkit-scrollbar{display:none}
   .table-wrap,.rs-table-wrap{scrollbar-width:thin}
+  /* 体检结论 / 分段切换 */
+  .main-cell .panel-head{flex-wrap:wrap}
+  .conclusion-flex{flex-direction:column;align-items:stretch;gap:16px}
+  .conclusion-score{border-right:none;border-bottom:1px solid var(--line);padding-right:0;padding-bottom:14px}
+  .conclusion-cta{width:100%}
+  .conclusion-empty{flex-direction:column;align-items:stretch}
+  .seg-toggle button{height:30px;padding:0 12px}
 }
 @media (max-width:380px){
   .stats-band{grid-template-columns:1fr !important}
@@ -495,6 +542,14 @@ mark{background:#F6E3A8;color:#5A4416;border-radius:2px;padding:0 1px}
       <div class="stat"><div class="stat-label">风险评分</div><div class="stat-value"><span id="statScore">—</span><span class="unit" id="statScoreUnit"></span></div><div class="stat-note" id="statScoreNote">录入保单后生成</div></div>
     </div>
 
+    <div class="panel conclusion">
+      <div class="panel-head">
+        <div class="panel-title">体检结论</div>
+        <span class="section-desc">依据已归集保单与家庭风险基准自动生成</span>
+      </div>
+      <div class="panel-body" id="conclusionBody"></div>
+    </div>
+
     <div class="workbench">
       <div class="panel rail-cell">
         <div class="panel-head"><div class="panel-title">家庭成员</div><span class="section-desc" id="memberCount">0 人</span></div>
@@ -506,7 +561,11 @@ mark{background:#F6E3A8;color:#5A4416;border-radius:2px;padding:0 1px}
       <div class="panel main-cell">
         <div class="panel-head">
           <div class="panel-title">保单清单</div>
-          <div style="display:flex;gap:6px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <div class="seg-toggle" id="listModeToggle" role="group" aria-label="清单展示方式">
+              <button type="button" class="active" data-mode="policy" onclick="setListMode('policy')">按保单</button>
+              <button type="button" data-mode="member" onclick="setListMode('member')">按成员</button>
+            </div>
             <button class="btn btn-sm btn-ghost" onclick="loadDemo()">载入示例</button>
             <button class="btn btn-sm" onclick="openPolicyDrawer()">新增</button>
           </div>
@@ -517,6 +576,14 @@ mark{background:#F6E3A8;color:#5A4416;border-radius:2px;padding:0 1px}
         <div class="panel-head"><div class="panel-title">保障结构</div><span class="section-desc">六维覆盖</span></div>
         <div class="panel-body" id="radarBody"></div>
       </div>
+    </div>
+
+    <div class="panel" style="margin-top:26px">
+      <div class="panel-head">
+        <div class="panel-title">家庭保单地图</div>
+        <span class="section-desc">成员 × 险种 · 一眼看出谁缺什么</span>
+      </div>
+      <div class="panel-body" id="mapBody"></div>
     </div>
 
     <div class="panel" style="margin-top:26px">
@@ -726,7 +793,7 @@ const state = {
   profile: { name: '', income: 0, expense: 0, debt: 0, breadwinner: '' },
   members: [], policies: [], activePolicyId: null, demo: false, updatedAt: 0
 };
-const ui = { editingPolicyId: null, editingMemberId: null, draftRaw: '', mode: 'pdf', busy: false, ftPolicyId: null, ftRaw: '', ftIndex: 0 };
+const ui = { editingPolicyId: null, editingMemberId: null, draftRaw: '', mode: 'pdf', busy: false, ftPolicyId: null, ftRaw: '', ftIndex: 0, listMode: 'policy' };
 
 function loadState() {
   try {
@@ -920,6 +987,41 @@ function renderStats() {
   $('#statScoreNote').textContent = lv.text;
   $('#statScoreNote').className = 'stat-note' + (lv.key === 'green' ? ' up' : lv.key === 'amber' ? ' warn' : lv.key === 'red' ? ' danger' : '');
 }
+function renderConclusion() {
+  const body = $('#conclusionBody');
+  if (!body) return;
+  if (!state.policies.length) {
+    body.innerHTML = `<div class="conclusion-empty">
+      <p>还没有归集任何保单。归集后这里会自动生成家庭保障体检结论——六个维度哪些有覆盖、缺口有多大，一眼看清。</p>
+      <button class="btn btn-primary" onclick="openPolicyDrawer()">归集第一份保单</button>
+    </div>`;
+    return;
+  }
+  const { dims, total } = computeScores();
+  const lv = scoreLevel(total);
+  const color = lv.key === 'green' ? '#2C6E4F' : lv.key === 'amber' ? '#A96A1F' : lv.key === 'red' ? '#A63A2B' : '#B4AD9E';
+  const worst = dims.reduce((a, d) => (d.gap > a.gap ? d : a), dims[0]);
+  const pending = state.policies.filter(p => p.status === '待确认').length;
+  const pct = total === null ? 0 : total;
+  const C = 2 * Math.PI * 30;
+  const gapLine = worst && worst.gap > 0
+    ? `最大缺口：<b>${esc(worst.key)}</b> 约 <b>${worst.gap}</b> 万`
+    : '六个维度均无明显缺口';
+  const subLine = pending
+    ? `另有 <b>${pending}</b> 份保单处于「待确认」状态，建议先到「核对信息」逐步核实。`
+    : `已归集 ${state.policies.length} 份保单。评分为自检参考，不构成投保或核保结论。`;
+  body.innerHTML = `<div class="conclusion-flex">
+    <div class="conclusion-score">
+      <div class="score-ring conclusion-ring"><svg width="72" height="72" viewBox="0 0 72 72"><circle cx="36" cy="36" r="30" fill="none" stroke="#E7E0D1" stroke-width="6"/><circle cx="36" cy="36" r="30" fill="none" stroke="${color}" stroke-width="6" stroke-linecap="round" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}"/></svg><div class="num" style="color:${color}">${total === null ? '—' : total}</div></div>
+      <div class="conclusion-score-meta"><span class="conclusion-score-label">综合评分</span><span class="conclusion-score-text" style="color:${color}">${lv.text}</span></div>
+    </div>
+    <div class="conclusion-copy">
+      <div class="conclusion-line">${gapLine}</div>
+      <div class="conclusion-sub">${subLine}</div>
+    </div>
+    <button class="btn conclusion-cta" onclick="go('report')">查看完整报表 →</button>
+  </div>`;
+}
 function renderMembers() {
   const wrap = $('#memberList');
   $('#memberCount').textContent = state.members.length + ' 人';
@@ -950,6 +1052,27 @@ function policyRow(p) {
     </div></td>
   </tr>`;
 }
+function setListMode(mode) {
+  if (ui.listMode === mode) return;
+  ui.listMode = mode;
+  $$('#listModeToggle button').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
+  renderPolicyTable();
+}
+function policyGroupTable(list) {
+  return `<table class="policy-table"><thead><tr><th>产品 / 保险公司</th><th>险种</th><th>被保人</th><th>保额</th><th>年缴保费</th><th>状态</th><th></th></tr></thead><tbody>${list.map(policyRow).join('')}</tbody></table>`;
+}
+function renderPolicyGroups() {
+  const memberIds = new Set(state.members.map(m => m.id));
+  const groups = state.members.map(m => ({ name: m.name, role: m.role, list: state.policies.filter(p => p.insuredId === m.id) }));
+  const orphan = state.policies.filter(p => !memberIds.has(p.insuredId));
+  if (orphan.length) groups.push({ name: '未指定', role: '被保人不在家庭成员中', list: orphan });
+  return groups.map(g => {
+    const premium = g.list.reduce((a, p) => a + (Number(p.premium) || 0), 0);
+    const head = `<div class="group-head"><span class="gh-name">${esc(g.name)}</span>${g.role ? `<span class="gh-meta">${esc(g.role)}</span>` : ''}<span class="gh-meta">${g.list.length} 份保单 · 年缴合计 ${premium ? money(premium) + ' 元' : '0 元'}</span></div>`;
+    const bodyHtml = g.list.length ? `<div class="table-wrap">${policyGroupTable(g.list)}</div>` : `<div class="group-empty">暂未归集保单</div>`;
+    return `<div class="member-group">${head}${bodyHtml}</div>`;
+  }).join('');
+}
 function renderPolicyTable() {
   const wrap = $('#policyTableWrap');
   if (!state.policies.length) {
@@ -964,7 +1087,11 @@ function renderPolicyTable() {
       </div></div>`;
     return;
   }
-  wrap.innerHTML = `<table class="policy-table"><thead><tr><th>产品 / 保险公司</th><th>险种</th><th>被保人</th><th>保额</th><th>年缴保费</th><th>状态</th><th></th></tr></thead><tbody>${state.policies.map(policyRow).join('')}</tbody></table>`;
+  if (ui.listMode === 'member' && state.members.length) {
+    wrap.innerHTML = renderPolicyGroups();
+    return;
+  }
+  wrap.innerHTML = policyGroupTable(state.policies);
 }
 function radarSVG() {
   const cx = 170, cy = 152, R = 100, dims = computeScores().dims, n = 6;
@@ -1001,6 +1128,33 @@ function renderRadar() {
   body.innerHTML = `<div class="radar-wrap">${radarSVG()}<div class="radar-legend"><span><i class="now"></i>当前配置</span><span><i class="bench"></i>参考线 80</span></div></div>
     <div class="score-strip"><div class="score-ring"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#E7E0D1" stroke-width="5"/><circle cx="32" cy="32" r="26" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}"/></svg><div class="num" style="color:${color}">${total === null ? '—' : total}</div></div>
     <div class="score-copy">综合评分 <b>${total === null ? '待评估' : total + ' 分'}</b>（${lv.text}）<br>评分为自检参考，不构成投保或核保结论。</div></div>`;
+}
+const MAP_CATS = ['寿险', '重疾', '医疗', '意外', '教育', '养老'];
+function renderMap() {
+  const body = $('#mapBody');
+  if (!body) return;
+  if (!state.policies.length) {
+    body.innerHTML = `<div class="empty" style="padding:30px 8px"><div class="empty-mark" style="font-size:22px">保单地图</div><p class="empty-desc" style="margin-top:10px">归集保单后，这里会按「成员 × 险种」展示各自的保额覆盖，缺口一目了然。</p></div>`;
+    return;
+  }
+  const act = activePolicies().filter(p => MAP_CATS.includes(p.category));
+  const memberIds = new Set(state.members.map(m => m.id));
+  const catSum = (list, c) => list.filter(p => p.category === c).reduce((a, p) => a + (Number(p.coverage) || 0), 0);
+  const cellHtml = sum => `<td>${sum > 0 ? `<span class="map-cell">${Math.round(sum)} 万</span>` : '<span class="tag red">缺</span>'}</td>`;
+  let rows = state.members.map(m => {
+    const mine = act.filter(p => p.insuredId === m.id);
+    return `<tr><td class="map-name"><b>${esc(m.name)}</b><span>${esc(m.role || '成员')}</span></td>${MAP_CATS.map(c => cellHtml(catSum(mine, c))).join('')}</tr>`;
+  }).join('');
+  const orphan = act.filter(p => !memberIds.has(p.insuredId));
+  if (orphan.length) {
+    rows += `<tr><td class="map-name"><b>未指定</b><span>被保人不在家庭成员中</span></td>${MAP_CATS.map(c => cellHtml(catSum(orphan, c))).join('')}</tr>`;
+  }
+  const foot = MAP_CATS.map(c => cellHtml(catSum(act, c))).join('');
+  body.innerHTML = `<div class="table-wrap"><table class="map-table">
+    <thead><tr><th class="map-name">成员</th>${MAP_CATS.map(c => `<th>${c}</th>`).join('')}</tr></thead>
+    <tbody>${rows}</tbody>
+    <tfoot><tr><td class="map-name"><b>全家合计</b><span>有效保额</span></td>${foot}</tr></tfoot>
+  </table></div>`;
 }
 function renderProfile() {
   $('#fIncome').value = state.profile.income || '';
@@ -1780,7 +1934,7 @@ async function runAI() {
 
 /* 汇总 */
 function renderAll() {
-  updateHero(); renderStats(); renderMembers(); renderPolicyTable(); renderRadar();
+  updateHero(); renderStats(); renderConclusion(); renderMembers(); renderPolicyTable(); renderRadar(); renderMap();
   renderProfile(); renderVerify(); renderPicker(); renderClauseDetail(); renderReport();
 }
 function renameFamily() {
